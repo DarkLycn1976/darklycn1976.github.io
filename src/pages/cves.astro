@@ -1,0 +1,99 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import FindingRow from "@/components/FindingRow.astro";
+import { SEVERITIES, findings, hasCve, severityOf } from "@/utils/findings";
+import config from "@/config";
+
+const mix = SEVERITIES.map(severity => ({
+  severity,
+  count: findings.filter(finding => severityOf(finding) === severity).length,
+})).filter(({ count }) => count > 0);
+
+const byYear = Map.groupBy(findings, ({ date }) => date.slice(0, 4));
+
+const description =
+  "Vulnerabilities I found and reported privately, listed once the advisory is public.";
+---
+
+<Layout title={`CVEs | ${config.site.title}`} description={description}>
+  <Header />
+  <Breadcrumb />
+
+  <Main pageTitle="CVEs" pageDesc={description}>
+    <div class="mb-10">
+      <div
+        class="flex h-1.5 gap-0.5 overflow-hidden rounded-full"
+        aria-hidden="true"
+      >
+        {
+          mix.map(({ severity, count }) => (
+            <span
+              class={`sev-${severity.toLowerCase()} bg-(--sev)`}
+              style={{ flex: count }}
+            />
+          ))
+        }
+      </div>
+      <div
+        class="text-muted-foreground mt-3 flex flex-wrap justify-between gap-x-6 gap-y-2 text-sm"
+      >
+        <ul class="flex flex-wrap gap-x-5 gap-y-1">
+          {
+            mix.map(({ severity, count }) => (
+              <li
+                class={`sev-${severity.toLowerCase()} flex items-center gap-1.5`}
+              >
+                <span class="sev-dot" aria-hidden="true" />
+                <span class="sev-text">{severity}</span>
+                <span class="tabular-nums">{count}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p>
+          {findings.length} published, {findings.filter(hasCve).length} with a CVE
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="text-muted-foreground border-border grid-cols-[11rem_minmax(0,1fr)_5.5rem_2.5rem] gap-x-5 border-b pb-2 text-sm max-sm:hidden sm:grid"
+      aria-hidden="true"
+    >
+      <span>ID</span>
+      <span>Vulnerability</span>
+      <span>Severity</span>
+      <span class="text-right">CVSS</span>
+    </div>
+
+    {
+      [...byYear].map(([year, items]) => (
+        <section class="mt-8">
+          <h2 class="flex items-baseline gap-2 text-lg font-semibold">
+            {year}
+            <span class="text-muted-foreground text-sm font-normal tabular-nums">
+              {items.length}
+            </span>
+          </h2>
+          <ul class="divide-border border-border divide-y border-b">
+            {items.map(finding => (
+              <FindingRow finding={finding} />
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <p class="text-muted-foreground my-8 text-sm">
+      Scores are CVSS 3.1, from the CVE record or, where there is no CVE yet,
+      from the advisory. More reports are in coordinated disclosure and will
+      appear here once they are public.
+    </p>
+  </Main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "./theme.css";
+@import "./typography.css";
+@import "rehype-callouts/theme/obsidian";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@layer base {
+  * {
+    @apply border-border outline-accent/75;
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-muted) transparent;
+  }
+  a,
+  button,
+  #main-content {
+    @apply outline-accent outline-offset-1 focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-dashed;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility max-w-app {
+  @apply max-w-3xl;
+}
+
+@utility app-layout {
+  @apply max-w-app mx-auto w-full px-4;
+}
+
+@utility active-nav {
+  @apply underline decoration-wavy decoration-2 underline-offset-8;
+}
+
+:target {
+  scroll-margin-block: 1rem;
+}
+
+/* Severity colours, always shown next to the word itself */
+@layer components {
+  .sev-critical {
+    --sev: #dc3c3d;
+    --sev-text: light-dark(#b3202c, #ff9a94);
+  }
+  .sev-high {
+    --sev: #f18a59;
+    --sev-text: light-dark(#8a4b00, #ffb067);
+  }
+  .sev-medium {
+    --sev: #fbb315;
+    --sev-text: light-dark(#735c0f, #e3c04b);
+  }
+  .sev-low {
+    --sev: #8d8d8d;
+    --sev-text: light-dark(#4f4f4d, #c4c4c2);
+  }
+  .sev-dot {
+    @apply inline-block size-2 flex-none rounded-full;
+    background: var(--sev);
+  }
+  .sev-text {
+    color: var(--sev-text);
+  }
+}
+
+/* The eyes in the header blink once when you point at them */
+.eyes path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  a:hover .eyes path,
+  a:focus-visible .eyes path {
+    animation: blink 320ms ease-in-out;
+  }
+}
+@keyframes blink {
+  50% {
+    transform: scaleY(0.08);
+  }
+}
