@@ -106,7 +106,7 @@
     "id": "CVE-2026-86022",
     "title": "Argument injection, up to arbitrary command execution",
     "affected": "VNote < 4.3.0, Linux and macOS",
-    "score": 7.0,
+    "score": 7,
     "cwe": "CWE-88",
     "date": "2026-07-20",
     "joint": false,

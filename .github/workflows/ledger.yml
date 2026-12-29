@@ -1,0 +1,42 @@
+name: Update ledger
+# Once a day: copy new findings from my profile repository into the CVE ledger.
+# Commits only when something changed. Turn it off under Actions > Update ledger > Disable workflow.
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # 10:47 in India, two hours after the profile's own job
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ledger
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # commit the ledger
+      actions: write # start the deployment
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node --test scripts/*.test.mjs
+      - run: node scripts/sync-findings.mjs
+      - name: Commit and publish if something changed
+        run: |
+          git add src/data
+          if git diff --cached --quiet; then echo "Nothing new today."; exit 0; fi
+          changed=$(git diff --cached --name-only -- src/data/findings.json)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$changed" ]; then message="Ledger: update from profile"; else message="Ledger: monthly check-in"; fi
+          git commit -m "$message"
+          git push
+          # A push made by a workflow does not start other workflows
+          if [ -n "$changed" ]; then gh workflow run deploy.yml --ref "$GITHUB_REF_NAME"; fi

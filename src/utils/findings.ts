@@ -15,7 +15,8 @@ export interface Finding {
   date: string;
   /** Credit is shared with other reporters */
   joint: boolean;
-  advisory: string;
+  /** Missing when a CVE record links no advisory */
+  advisory: string | null;
   /** File name of the write-up in src/content/posts, without .md */
   post?: string;
 }
@@ -39,4 +40,4 @@ export function severityOf({ score }: Finding): Severity {
 export const recordUrl = (finding: Finding) =>
   hasCve(finding)
     ? `https://www.cve.org/CVERecord?id=${finding.id}`
-    : finding.advisory;
+    : (finding.advisory ?? undefined);

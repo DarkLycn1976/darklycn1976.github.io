@@ -24,7 +24,14 @@ The file name becomes the address: `/posts/my-post/`. Remove `draft: true` when 
 
 ## Add a finding
 
-Add an entry to `src/data/findings.json`. Severity, counts and order are worked out from it. Use the GHSA ID until a CVE is assigned, and set `post` to a write-up's file name (without `.md`) to link it.
+New CVEs arrive by themselves. My [profile repository](https://github.com/DarkLycn1976/DarkLycn1976) looks for them every morning, and `.github/workflows/ledger.yml` copies its list into `src/data/findings.json` two hours later and republishes the site.
+
+To add one by hand, add it to `src/findings.json` in the profile repository, not here: a finding that is missing there is removed here. The profile decides the ID, title, score, date and credit. Two fields belong to this site and are never overwritten:
+
+- `affected`: product and versions, filled in from the CVE record or advisory for a new finding
+- `post`: a write-up's file name without `.md`, to link it from its row
+
+`pnpm sync:findings` does the same copy on your machine.
 
 ## Run it
 
