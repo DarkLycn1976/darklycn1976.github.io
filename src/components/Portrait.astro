@@ -1,0 +1,49 @@
+---
+import { Image } from "astro:assets";
+import wolf from "@/assets/images/wolf.jpg";
+
+type Props = { class?: string };
+const { class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    "portrait ring-border relative flex-none overflow-hidden rounded-full ring-1",
+    className,
+  ]}
+>
+  <Image
+    src={wolf}
+    alt="A black wolf in a hooded leather jacket, its eyes glowing in front of a full moon"
+    width={200}
+    densities={[1, 2]}
+    quality={85}
+    loading="eager"
+    fetchpriority="high"
+    class="size-full object-cover"
+  />
+  <span class="glow" style="left: 27.9%; top: 41.6%" aria-hidden="true"></span>
+  <span class="glow" style="left: 42.1%; top: 39.7%" aria-hidden="true"></span>
+</div>
+
+<style>
+  .glow {
+    position: absolute;
+    width: 17%;
+    aspect-ratio: 1.6;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, #f1f4d0, transparent);
+    mix-blend-mode: screen;
+    opacity: 0.25;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .glow {
+      animation: glow 6s ease-in-out infinite;
+    }
+  }
+  @keyframes glow {
+    50% {
+      opacity: 0.85;
+    }
+  }
+</style>

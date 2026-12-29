@@ -3,11 +3,7 @@ const LIGHT = "light";
 const DARK = "dark";
 
 function getPreferredTheme(): string {
-  const stored = localStorage.getItem(THEME_KEY);
-  if (stored) return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? DARK
-    : LIGHT;
+  return localStorage.getItem(THEME_KEY) ?? DARK;
 }
 
 // Reuse the value already set by the inline FOUC-prevention script if available.
@@ -59,12 +55,3 @@ document.addEventListener("astro:before-swap", event => {
       ?.setAttribute("content", color);
   }
 });
-
-// Follow OS-level dark/light changes until the visitor picks a theme.
-window
-  .matchMedia("(prefers-color-scheme: dark)")
-  .addEventListener("change", ({ matches }) => {
-    if (localStorage.getItem(THEME_KEY)) return;
-    themeValue = matches ? DARK : LIGHT;
-    reflect();
-  });

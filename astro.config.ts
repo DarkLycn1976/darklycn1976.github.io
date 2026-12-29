@@ -20,6 +20,7 @@ import {
   inlineTocDeprecation,
   rehypeInlineToc,
 } from "./src/utils/rehypeInlineToc";
+import { wolfDark, wolfLight } from "./src/styles/codeThemes";
 import config from "./astro-paper.config";
 
 export default defineConfig({
@@ -52,7 +53,7 @@ export default defineConfig({
       ],
     }),
     shikiConfig: {
-      themes: { light: "vitesse-light", dark: "vesper" },
+      themes: { light: wolfLight, dark: wolfDark },
       defaultColor: false,
       wrap: false,
       transformers: [

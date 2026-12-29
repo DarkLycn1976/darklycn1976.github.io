@@ -12,31 +12,33 @@
 }
 
 /*
- * Same palette as the GitHub profile: black, charcoal and silver, with the
- * yellow-green eye glow as the only accent.
+ * The colours come from src/assets/images/wolf.jpg: near-black fur,
+ * charcoal hood, silver moon, and the pale yellow-green of the eyes as the only
+ * accent. The accent is the eyes' own hue, a little stronger so that it still
+ * reads as a colour in thin text.
  */
 
-/* Light theme values */
+/* Dark theme values, the default */
 :root,
-[data-theme="light"] {
-  color-scheme: light;
-  --background: #f4f4f2;
-  --foreground: #202020;
-  --accent: #5f641f;
-  --accent-foreground: #ffffff;
-  --muted: #e2e2df;
-  --muted-foreground: #5c5c5a;
-  --border: #d4d4d2;
-}
-
-/* Dark theme values */
 [data-theme="dark"] {
   color-scheme: dark;
-  --background: #0c0c0c;
-  --foreground: #e6e6e4;
-  --accent: #dfe49a;
-  --accent-foreground: #0c0c0c;
-  --muted: #2a2a2a;
-  --muted-foreground: #a6a6a4;
-  --border: #2e2e2e;
+  --background: #0b0a0a;
+  --foreground: #d4d5d4;
+  --accent: #eaefb8;
+  --accent-foreground: #0b0a0a;
+  --muted: #282828;
+  --muted-foreground: #a0a1a0;
+  --border: #2d2c2c;
+}
+
+/* Light theme values */
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #eeeeed;
+  --foreground: #181818;
+  --accent: #51571a;
+  --accent-foreground: #ffffff;
+  --muted: #dcdddc;
+  --muted-foreground: #555554;
+  --border: #d0d1d0;
 }

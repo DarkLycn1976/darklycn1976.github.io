@@ -10,6 +10,7 @@ import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import FindingRow from "@/components/FindingRow.astro";
+import Portrait from "@/components/Portrait.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { findings, hasCve } from "@/utils/findings";
 import { useTranslations } from "@/i18n";
@@ -37,12 +38,17 @@ const homePath = getRelativeLocaleUrl(locale, "");
     class="app-layout my-1"
   >
     <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1
-        class="my-4 text-3xl leading-tight font-bold sm:my-8 sm:text-5xl sm:leading-tight"
+      <div
+        class="my-4 flex gap-x-8 gap-y-5 max-sm:flex-col sm:my-8 sm:items-center sm:justify-between"
       >
-        I read source code{" "}
-        <em class="text-accent block">until it breaks.</em>
-      </h1>
+        <h1
+          class="text-3xl leading-tight font-bold sm:text-5xl sm:leading-tight"
+        >
+          I read source code{" "}
+          <em class="text-accent block">until it breaks.</em>
+        </h1>
+        <Portrait class="size-28 max-sm:order-first sm:size-44" />
+      </div>
 
       <p>
         I'm {config.site.author}, a product security engineer and bug bounty
