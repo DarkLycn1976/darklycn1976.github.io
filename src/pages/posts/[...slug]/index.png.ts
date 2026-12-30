@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { getPostSlug } from "@/utils/getPostPaths";
+import { anchorOf, subjectOf } from "@/utils/findings";
 import { postFilter } from "@/utils/postFilter";
 import { renderOgImage } from "@/utils/renderOgImage";
 import config from "@/config";
@@ -20,5 +21,9 @@ export async function getStaticPaths() {
   }));
 }
 
-export const GET: APIRoute = ({ props, url }) =>
-  renderOgImage(props.data.title, props.data.author, url);
+export const GET: APIRoute = ({ props, url }) => {
+  const { project } = subjectOf(props.id);
+  return renderOgImage(props.data.title, props.data.author, url, {
+    logo: project && anchorOf(project),
+  });
+};

@@ -1,4 +1,5 @@
 import data from "@/data/findings.json";
+import { scenarios } from "@/data/scenarios";
 
 export type Severity = "Critical" | "High" | "Medium" | "Low";
 
@@ -56,6 +57,12 @@ export const projectOf = ({ affected }: Finding) =>
 
 export const anchorOf = (project: string) =>
   project.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+/** The key of a post's attack scene, and the project the post is about */
+export function subjectOf(post: string) {
+  const key = findings.find(finding => finding.post === post)?.id ?? post;
+  return { key, project: scenarios[key]?.project };
+}
 
 /** Every project with a finding, the most severe first */
 export const projects: Project[] = [...Map.groupBy(findings, projectOf)]

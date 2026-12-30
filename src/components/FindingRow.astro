@@ -1,10 +1,23 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-import { type Finding, hasCve, recordUrl, severityOf } from "@/utils/findings";
+import {
+  type Finding,
+  hasCve,
+  projectOf,
+  recordUrl,
+  severityOf,
+} from "@/utils/findings";
+import { scenarios } from "@/data/scenarios";
+import Logo from "./Logo.astro";
+import Scenario from "./Scenario.astro";
 
-type Props = { finding: Finding };
+type Props = {
+  finding: Finding;
+  /** Adds the logo and the attack scene */
+  full?: boolean;
+};
 
-const { finding } = Astro.props;
+const { finding, full = false } = Astro.props;
 const { id, title, affected, score, joint, advisory, post } = finding;
 
 const severity = severityOf(finding);
@@ -28,25 +41,28 @@ const links = [
     {id}
   </a>
 
-  <div class="max-sm:order-last max-sm:col-span-2">
-    <p class="text-lg leading-6 font-medium">{title}</p>
-    <p
-      class="text-muted-foreground mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm"
-    >
-      <span class="version">{affected}</span>
-      {
-        links.map(({ label, href }) => (
-          <a
-            href={href}
-            aria-label={`${label} for ${id}`}
-            class="text-accent underline decoration-dashed underline-offset-4 hover:decoration-solid"
-          >
-            {label}
-          </a>
-        ))
-      }
-      {joint && <span>Joint credit</span>}
-    </p>
+  <div class="flex gap-4 max-sm:order-last max-sm:col-span-2 max-sm:mt-1">
+    {full && <Logo project={projectOf(finding)} class="size-11" />}
+    <div class="min-w-0">
+      <p class="text-lg leading-6 font-medium">{title}</p>
+      <p
+        class="text-muted-foreground mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm"
+      >
+        <span class="version">{affected}</span>
+        {
+          links.map(({ label, href }) => (
+            <a
+              href={href}
+              aria-label={`${label} for ${id}`}
+              class="text-accent underline decoration-dashed underline-offset-4 hover:decoration-solid"
+            >
+              {label}
+            </a>
+          ))
+        }
+        {joint && <span>Joint credit</span>}
+      </p>
+    </div>
   </div>
 
   <div
@@ -65,4 +81,18 @@ const links = [
   <span class="version text-right text-sm leading-6 max-sm:hidden">
     {score.toFixed(1)}
   </span>
+
+  {
+    full && scenarios[id] && (
+      <details class="order-last col-span-full sm:col-start-2 sm:col-end-[-1] sm:ps-15">
+        <summary
+          class="text-accent w-fit cursor-pointer text-sm underline decoration-dashed underline-offset-4 hover:decoration-solid"
+          aria-label={`Attack scenario for ${id}`}
+        >
+          Attack scenario
+        </summary>
+        <Scenario of={id} class="mt-4 mb-2" />
+      </details>
+    )
+  }
 </li>

@@ -1,5 +1,6 @@
 ---
 import { findings, projectOf, severityOf } from "@/utils/findings";
+import Logo from "./Logo.astro";
 ---
 
 {/* Decoration: the same findings are listed in full further down */}
@@ -10,11 +11,12 @@ import { findings, projectOf, severityOf } from "@/utils/findings";
         <ul>
           {findings.map(finding => (
             <li class={`sev-${severityOf(finding).toLowerCase()}`}>
-              <span class="sev-dot" />
+              <Logo project={projectOf(finding)} class="size-7" />
               <span class="display text-3xl normal-case">
                 {projectOf(finding)}
               </span>
               <span class="caption text-muted-foreground">{finding.id}</span>
+              <span class="sev-dot" />
               <span class="caption sev-text">{finding.score.toFixed(1)}</span>
             </li>
           ))}

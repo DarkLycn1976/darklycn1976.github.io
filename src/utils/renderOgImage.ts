@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import type { APIContext } from "astro";
 import { fontData, experimental_getFontFileURL } from "astro:assets";
 import satori from "satori";
@@ -47,12 +48,31 @@ async function wolf() {
     .toBuffer();
 }
 
+/** A project logo from src/assets/logos, if there is one */
+async function logoImage(name: string) {
+  const file = `src/assets/logos/${name}.webp`;
+  if (!existsSync(file)) return [];
+  const png = await sharp(file).png().toBuffer();
+  return [
+    {
+      key: null,
+      type: "img",
+      props: {
+        src: `data:image/png;base64,${png.toString("base64")}`,
+        width: 112,
+        height: 112,
+        style: { position: "absolute", top: 56, right: 80, borderRadius: 24 },
+      },
+    },
+  ];
+}
+
 /** Social card: the eyes, a heading, and one line of small text */
 export async function renderOgImage(
   heading: string,
   caption: string,
   url: APIContext["url"],
-  withWolf = false
+  { withWolf = false, logo }: { withWolf?: boolean; logo?: string } = {}
 ) {
   const svg = await satori(
     div(
@@ -68,6 +88,7 @@ export async function renderOgImage(
         fontFamily: "Google Sans Code",
       },
       [
+        ...(logo ? await logoImage(logo) : []),
         ...(withWolf
           ? [
               {
@@ -95,11 +116,11 @@ export async function renderOgImage(
           {
             fontFamily: "Barlow Condensed",
             position: "relative",
-            fontSize: withWolf ? 116 : heading.length > 60 ? 88 : 128,
+            fontSize: withWolf ? 116 : heading.length > 60 ? 88 : 104,
             fontWeight: 700,
             lineHeight: 0.98,
             letterSpacing: "-0.02em",
-            maxWidth: withWolf ? 560 : "100%",
+            maxWidth: withWolf ? 560 : logo ? 900 : "100%",
           },
           heading
         ),

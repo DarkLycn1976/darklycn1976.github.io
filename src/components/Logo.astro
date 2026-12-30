@@ -1,0 +1,37 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import { anchorOf } from "@/utils/findings";
+
+type Props = { project: string; class?: string };
+const { project, class: className } = Astro.props;
+
+const files = import.meta.glob<ImageMetadata>("../assets/logos/*.webp", {
+  eager: true,
+  import: "default",
+});
+const logo = files[`../assets/logos/${anchorOf(project)}.webp`];
+---
+
+{/* Always next to the project's name, so it needs no text of its own */}
+{
+  logo ? (
+    <Image
+      src={logo}
+      alt=""
+      width={96}
+      densities={[1, 2]}
+      class:list={["logo aspect-square flex-none rounded-[22%]", className]}
+    />
+  ) : (
+    <span
+      class:list={[
+        "logo bg-muted text-foreground caption grid aspect-square flex-none place-items-center rounded-[22%] tracking-normal normal-case",
+        className,
+      ]}
+      aria-hidden="true"
+    >
+      {project.slice(0, 2)}
+    </span>
+  )
+}

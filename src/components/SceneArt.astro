@@ -1,0 +1,187 @@
+---
+import type { Art } from "@/data/scenarios";
+
+type Props = { art: Art };
+const { art } = Astro.props;
+const rack = [20, 48, 76];
+---
+
+<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2">
+  {
+    art === "attacker" && (
+      <>
+        <path
+          class="solid"
+          d="M60 12C37 12 27 34 25 60 23 78 15 92 11 108H109C105 92 97 78 95 60 93 34 83 12 60 12Z"
+        />
+        <path
+          class="void"
+          d="M60 28C45 28 38 42 38 58S48 88 60 88 82 74 82 58 75 28 60 28Z"
+        />
+        <path class="eye" d="M43 53 57 60C55 65 45 65 43 53Z" />
+        <path class="eye" d="M77 53 63 60C65 65 75 65 77 53Z" />
+        <path class="solid" d="M35 82H85L91 108H29Z" />
+        <path d="M54 95H66" />
+      </>
+    )
+  }
+  {
+    ["hostile", "server"].includes(art) &&
+      rack.map((y, i) => (
+        <g class="unit" style={`--i: ${i}`}>
+          <rect class="solid" x="20" y={y} width="80" height="24" rx="5" />
+          <circle class="led" cx="33" cy={y + 12} r="3" />
+          {art === "hostile" && i === 0 ? (
+            <>
+              <path class="eye" d="M52 27 65 33C63 38 54 38 52 27Z" />
+              <path class="eye" d="M88 27 75 33C77 38 86 38 88 27Z" />
+            </>
+          ) : (
+            <path d={`M52 ${y + 12}H88`} opacity=".4" />
+          )}
+        </g>
+      ))
+  }
+  {
+    art === "app" && (
+      <>
+        <rect class="solid" x="10" y="16" width="100" height="88" rx="9" />
+        <path d="M10 34H110" opacity=".5" />
+        <g class="dots">
+          <circle cx="21" cy="25" r="2.5" />
+          <circle cx="30" cy="25" r="2.5" />
+          <circle cx="39" cy="25" r="2.5" />
+        </g>
+      </>
+    )
+  }
+  {
+    art === "process" && (
+      <>
+        <rect class="solid" x="10" y="16" width="100" height="88" rx="9" />
+        <path d="M10 34H110" opacity=".5" />
+        <g class="dots">
+          <circle cx="21" cy="25" r="2.5" />
+          <circle cx="30" cy="25" r="2.5" />
+          <circle cx="39" cy="25" r="2.5" />
+        </g>
+        <path
+          class="beat"
+          pathLength="100"
+          d="M18 70H40L46 58 54 86 63 48 71 78 76 70H102"
+        />
+        <path class="flat" d="M18 70H102" />
+      </>
+    )
+  }
+  {
+    art === "secret" && (
+      <>
+        <path class="solid" d="M26 12H74L96 34V108H26Z" />
+        <path d="M74 12V34H96" />
+        <g class="glint">
+          <circle cx="48" cy="68" r="10" />
+          <path d="M58 68H82M74 68V77M82 68V75" />
+        </g>
+      </>
+    )
+  }
+  {
+    art === "internal" && (
+      <>
+        <path
+          class="solid"
+          stroke-dasharray="5 5"
+          d="M60 8 106 24V60C106 86 86 104 60 114 34 104 14 86 14 60V24Z"
+        />
+        {[40, 62].map((y, i) => (
+          <g class="unit" style={`--i: ${i}`}>
+            <rect class="void" x="36" y={y} width="48" height="18" rx="4" />
+            <circle class="led" cx="46" cy={y + 9} r="2.5" />
+            <path d={`M58 ${y + 9}H76`} opacity=".4" />
+          </g>
+        ))}
+      </>
+    )
+  }
+  {
+    art === "computer" && (
+      <>
+        <rect class="solid" x="10" y="18" width="100" height="68" rx="7" />
+        <path d="M46 106H74M60 86V106" />
+        <g class="glint">
+          <path d="M26 40 38 50 26 60M46 62H64" />
+        </g>
+      </>
+    )
+  }
+  {
+    art === "data" && (
+      <>
+        <path
+          class="solid"
+          d="M18 28V92C18 101 37 108 60 108S102 101 102 92V28"
+        />
+        <ellipse class="solid" cx="60" cy="28" rx="42" ry="15" />
+        <path
+          d="M18 50C18 59 37 65 60 65S102 59 102 50M18 72C18 81 37 87 60 87S102 81 102 72"
+          opacity=".5"
+        />
+      </>
+    )
+  }
+  {
+    art === "page" && (
+      <>
+        <rect class="solid" x="24" y="10" width="76" height="98" rx="7" />
+        <path d="M38 10V108" opacity=".5" />
+        {[28, 45, 62, 79].map(y => (
+          <path d={`M17 ${y}H31`} />
+        ))}
+        <path d="M50 74H86M50 86H74" opacity=".4" />
+        <g class="glint">
+          <path d="M58 36C54 40 54 46 58 48M58 48H52V42M76 36C72 40 72 46 76 48M76 48H70V42" />
+        </g>
+      </>
+    )
+  }
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .solid {
+    fill: light-dark(#fafaf9, #171716);
+  }
+  .void {
+    fill: light-dark(#dcdddc, #050505);
+  }
+  .eye {
+    fill: #ff5a52;
+    stroke: none;
+    filter: drop-shadow(0 0 4px #ff5a52);
+  }
+  .led,
+  .dots circle {
+    fill: currentColor;
+    stroke: none;
+  }
+  .led {
+    fill: var(--led, light-dark(#51571a, #eaefb8));
+  }
+  .glint,
+  .beat {
+    stroke: var(--led, light-dark(#51571a, #eaefb8));
+    stroke-width: 2.5;
+  }
+  .flat {
+    opacity: 0;
+    stroke: var(--led);
+    stroke-width: 2.5;
+  }
+</style>

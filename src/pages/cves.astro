@@ -84,7 +84,7 @@ const description =
           </h2>
           <ul class="divide-border border-border divide-y border-b">
             {items.map(finding => (
-              <FindingRow finding={finding} />
+              <FindingRow finding={finding} full />
             ))}
           </ul>
         </section>
@@ -94,7 +94,9 @@ const description =
     <p class="text-muted-foreground mt-8 max-w-[68ch] text-sm">
       Scores are CVSS 3.1, from the CVE record or, where there is no CVE yet,
       from the advisory. More reports are in coordinated disclosure and will
-      appear here once they are public.
+      appear here once they are public. Logos belong to their projects. needle
+      has none of its own and is shown with the logo of npm, where it is
+      published.
     </p>
   </Main>
 

@@ -7,5 +7,5 @@ export const GET: APIRoute = ({ url }) =>
     "I read source code until it breaks.",
     config.site.author,
     url,
-    true
+    { withWolf: true }
   );
