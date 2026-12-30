@@ -31,11 +31,14 @@ const div = (style: Record<string, unknown>, children: unknown) => ({
   props: { style: { display: "flex", ...style }, children },
 });
 
+/** The card is 1200 by 630, drawn at the width of a 4K screen */
+const SCALE = 3840 / 1200;
+
 /** The wolf, fading into the card on every side but the right */
 async function wolf() {
-  const size = 630;
+  const size = 630 * SCALE;
   const fade = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><defs><linearGradient id="x"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff"/></linearGradient><linearGradient id="y" x2="0" y2="1"><stop offset=".55" stop-color="#fff"/><stop offset=".92" stop-color="#000"/></linearGradient><mask id="m"><rect width="100%" height="100%" fill="url(#y)"/></mask></defs><rect width="100%" height="100%" fill="url(#x)" mask="url(#m)"/></svg>`;
-  const glow = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><defs><radialGradient id="g"><stop stop-color="#f1f4d0"/><stop offset=".3" stop-color="#eaefb8" stop-opacity=".55"/><stop offset="1" stop-color="#eaefb8" stop-opacity="0"/></radialGradient></defs><g fill="url(#g)"><ellipse cx="${size * 0.279}" cy="${size * 0.414}" rx="46" ry="30"/><ellipse cx="${size * 0.421}" cy="${size * 0.398}" rx="50" ry="32"/></g></svg>`;
+  const glow = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><defs><radialGradient id="g"><stop stop-color="#f1f4d0"/><stop offset=".3" stop-color="#eaefb8" stop-opacity=".55"/><stop offset="1" stop-color="#eaefb8" stop-opacity="0"/></radialGradient></defs><g fill="url(#g)"><ellipse cx="${size * 0.279}" cy="${size * 0.414}" rx="${size * 0.073}" ry="${size * 0.048}"/><ellipse cx="${size * 0.421}" cy="${size * 0.398}" rx="${size * 0.079}" ry="${size * 0.051}"/></g></svg>`;
   const lit = await sharp("src/assets/images/wolf-large.webp")
     .resize(size)
     .composite([{ input: Buffer.from(glow), blend: "screen" }])
@@ -150,8 +153,14 @@ export async function renderOgImage(
     }
   );
 
-  const png = await sharp(Buffer.from(svg)).png().toBuffer();
-  return new Response(new Uint8Array(png), {
-    headers: { "Content-Type": "image/png" },
+  const card = sharp(Buffer.from(svg), { density: 72 * SCALE });
+  // As a PNG the wolf would be too heavy for a preview in a chat
+  const image = await (
+    withWolf
+      ? card.jpeg({ quality: 82, mozjpeg: true })
+      : card.png({ palette: true, effort: 8 })
+  ).toBuffer();
+  return new Response(new Uint8Array(image), {
+    headers: { "Content-Type": withWolf ? "image/jpeg" : "image/png" },
   });
 }

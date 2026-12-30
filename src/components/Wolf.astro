@@ -7,8 +7,8 @@ import alone from "@/assets/images/wolf-cutout.webp";
 type Props = { class?: string };
 const { class: className } = Astro.props;
 
-const depth = await getImage({ src: near, width: 400, quality: 90 });
-const outline = await getImage({ src: alone, width: 800, quality: 60 });
+const depth = await getImage({ src: near, width: 1000, quality: 80 });
+const outline = await getImage({ src: alone, width: 1600, quality: 60 });
 ---
 
 <div
@@ -19,7 +19,8 @@ const outline = await getImage({ src: alone, width: 800, quality: 60 });
   <Image
     src={wolf}
     alt="A black wolf in a hooded leather jacket, its eyes glowing in front of a full moon"
-    width={1200}
+    widths={[640, 960, 1280, 1920, 2560, 3840]}
+    sizes="(min-width: 1024px) 50vw, min(96vw, 544px)"
     loading="eager"
     fetchpriority="high"
   />
@@ -38,7 +39,11 @@ const outline = await getImage({ src: alone, width: 800, quality: 60 });
 
     const depth = new Image();
     depth.src = figure.dataset.depth!;
-    await Promise.all([picture.decode(), depth.decode()]).catch(() => {});
+    await picture.decode().catch(() => {});
+    // The file the browser chose for this screen, in its own size
+    const chosen = new Image();
+    chosen.src = picture.currentSrc;
+    await Promise.all([chosen.decode(), depth.decode()]).catch(() => {});
     if (signal.aborted) return;
 
     // The scene has its own signal, so that it can stop before the page does
@@ -50,7 +55,7 @@ const outline = await getImage({ src: alone, width: 800, quality: 60 });
     };
     const scene = await startWolfScene(
       canvas,
-      picture,
+      chosen,
       depth,
       stop.signal,
       plain

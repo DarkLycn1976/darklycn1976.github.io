@@ -224,6 +224,8 @@ export async function startWolfScene(
   let wave = { x: 0, y: 0, from: -9 };
   let touched = -9;
   let detail = 1;
+  /** Most pixels across: enough for a 4K screen, if the computer keeps up */
+  let most = 2400;
   let pace = 0.016;
   const target = { x: 0.2, y: 0.2 };
   const light = { x: 0.2, y: 0.2 };
@@ -261,7 +263,11 @@ export async function startWolfScene(
     last = now;
     clock += passed;
     pace += (passed - pace) * 0.04;
-    if (pace > 0.045) {
+    if (canvas.width > 1400 && pace > 0.028) {
+      pace = 0.016;
+      most = 1400;
+      fit();
+    } else if (pace > 0.045) {
       pace = 0.016;
       detail /= 2;
       if (detail < 0.5) return giveUp();
@@ -295,7 +301,7 @@ export async function startWolfScene(
   function fit() {
     // The pixels it covers on the screen, but never so few that edges turn jagged
     const shown = canvas.clientWidth * Math.min(2, devicePixelRatio || 1);
-    const size = Math.round(Math.min(1400, Math.max(600, shown)) * detail);
+    const size = Math.round(Math.min(most, Math.max(600, shown)) * detail);
     if (!shown || size === canvas.width) return;
     canvas.width = canvas.height = size;
     gl!.viewport(0, 0, size, size);
