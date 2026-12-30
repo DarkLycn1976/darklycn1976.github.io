@@ -6,14 +6,14 @@ const { class: className } = Astro.props;
 <svg
   viewBox="0 0 40 16"
   fill="currentColor"
-  fill-rule="evenodd"
   aria-hidden="true"
   class:list={["eyes flex-none", className]}
 >
-  <path
-    d="M1 1L17 9.5C14.5 14 3 14.5 1 1ZM9.3 7.2C8 8.8 8 10.6 9.3 12.1 10.6 10.8 10.7 9 9.3 7.2Z"
-  ></path>
-  <path
-    d="M39 1L23 9.5C25.5 14 37 14.5 39 1ZM30.7 7.2C32 8.8 32 10.6 30.7 12.1 29.4 10.8 29.3 9 30.7 7.2Z"
-  ></path>
+  <path d="M1 1L17 9.5C14.5 14 3 14.5 1 1Z"></path>
+  <path d="M39 1L23 9.5C25.5 14 37 14.5 39 1Z"></path>
+  <g class="pupils">
+    <path d="M9.3 7.2C8 8.8 8 10.6 9.3 12.1 10.6 10.8 10.7 9 9.3 7.2Z"></path>
+    <path d="M30.7 7.2C32 8.8 32 10.6 30.7 12.1 29.4 10.8 29.3 9 30.7 7.2Z"
+    ></path>
+  </g>
 </svg>

@@ -9,10 +9,10 @@ I find vulnerabilities by reading source code. Every report I send carries a min
 
 ## What I look at
 
-- **Source-level audits:** path traversal, injection, deserialization, SSRF, supply chain and CI/CD attack paths.
-- **Applications and APIs:** IDOR, authentication bypass, business logic, request smuggling, cache poisoning, OAuth.
-- **AI and agents:** prompt injection, agent tool permissions, MCP server security.
-- **Red team and Active Directory:** enumeration, privilege escalation, persistence, cross-trust attacks.
+- **Source-level audits** Path traversal, injection, deserialization, SSRF, supply chain and CI/CD attack paths.
+- **Applications and APIs** IDOR, authentication bypass, business logic, request smuggling, cache poisoning, OAuth.
+- **AI and agents** Prompt injection, agent tool permissions, MCP server security.
+- **Red team and Active Directory** Enumeration, privilege escalation, persistence, cross-trust attacks.
 
 I also audit Web3 contracts, assess Android and iOS apps, and review cloud IAM.
 
@@ -36,7 +36,7 @@ Along the way I contributed to SEBI CSCRF and CERT-In empanelled engagements.
 | eJPT, eLearnSecurity Junior Penetration Tester | INE              |
 | CEH Practical, Certified Ethical Hacker        | EC-Council       |
 
-These are 5 of 17.
+These are five of my 17 certifications.
 
 ## Community
 
@@ -50,7 +50,3 @@ These are 5 of 17.
 
 - [CEH Practical notes](https://github.com/DarkLycn1976/CEH-Practical-Notes-and-Tools): the cheatsheet I used in the exam.
 - [INFO3NUM](https://github.com/DarkLycn1976/INFO3NUM): enumeration for networks, web apps and OSINT.
-
-## Elsewhere
-
-[GitHub](https://github.com/DarkLycn1976), [LinkedIn](https://www.linkedin.com/in/krithik-babu-p), [HackerOne](https://hackerone.com/darklycn1976), [TryHackMe](https://tryhackme.com/p/DarkLycn1976), [RSS](/rss.xml)

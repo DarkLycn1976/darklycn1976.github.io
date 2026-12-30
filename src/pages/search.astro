@@ -35,6 +35,7 @@ const t = useTranslations(locale);
   <Main pageTitle={t.pages.searchTitle} pageDesc={t.pages.searchDesc}>
     <div
       id="pagefind-search"
+      class="max-w-4xl"
       transition:persist
       data-backurl={backUrl}
       data-bundle-path={pagefindBundlePath}
@@ -79,6 +80,16 @@ const t = useTranslations(locale);
         bundlePath,
         showImages: false,
         showSubResults: true,
+        excerptLength: 22,
+        // Each post is introduced by its own summary, then the places found
+        processResult: function (result: {
+          excerpt: string;
+          meta: { summary?: string };
+        }) {
+          result.excerpt = result.meta.summary ?? result.excerpt;
+          delete result.meta.summary;
+          return result;
+        },
         processTerm: function (term: string) {
           params.set("q", term); // Update the `q` parameter in the URL
           history.replaceState(history.state, "", "?" + params.toString()); // Push the new URL without reloading
@@ -148,8 +159,53 @@ const t = useTranslations(locale);
       outline: 1px solid var(--accent);
     }
 
-    .pagefind-ui__result-title a {
+    .pagefind-ui__message {
+      height: auto;
+      padding: 1.5rem 0 1rem;
+      color: var(--muted-foreground);
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    .pagefind-ui__result {
+      padding-block: 1.75rem;
+    }
+
+    .pagefind-ui__result-title {
+      font-size: 1.375rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .pagefind-ui__result-excerpt {
+      min-width: 0;
+      margin-top: 0.375rem;
+      color: var(--muted-foreground);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .pagefind-ui__result-nested {
+      margin-top: 0.75rem;
+      padding-inline-start: 1rem;
+      border-inline-start: 1px solid var(--border);
+    }
+
+    .pagefind-ui__result-nested .pagefind-ui__result-title {
+      font-size: 1rem;
+    }
+
+    .pagefind-ui__result-nested .pagefind-ui__result-excerpt {
+      margin-top: 0.125rem;
+      font-size: 0.9375rem;
+    }
+
+    .pagefind-ui__result-title a:hover {
       color: var(--accent);
+    }
+
+    .pagefind-ui__result-title a {
+      color: var(--foreground);
       outline-offset: 1px;
       outline-color: var(--accent);
       text-decoration-style: dashed;
@@ -164,8 +220,9 @@ const t = useTranslations(locale);
     }
 
     mark {
-      background-color: var(--accent);
-      color: var(--accent-foreground);
+      background-color: transparent;
+      color: var(--accent);
+      font-weight: 600;
     }
 
     .pagefind-ui__result:last-of-type {
@@ -173,7 +230,7 @@ const t = useTranslations(locale);
     }
 
     .pagefind-ui__result-nested .pagefind-ui__result-link:before {
-      font-family: system-ui;
+      content: none;
     }
   }
 </style>

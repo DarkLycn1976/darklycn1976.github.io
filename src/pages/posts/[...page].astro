@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
@@ -29,7 +30,28 @@ const t = useTranslations(locale);
   <Breadcrumb />
 
   <Main pageTitle={t.pages.postsTitle} pageDesc={t.pages.postsDesc}>
-    <ul>
+    <ul class="-mt-4 mb-10 flex flex-wrap gap-2 sm:-mt-6">
+      {
+        config.features.showArchives && (
+          <li>
+            <a href={getRelativeLocaleUrl(locale, "archives")} class="pill">
+              {t.nav.archives}
+            </a>
+          </li>
+        )
+      }
+      <li>
+        <a href={getRelativeLocaleUrl(locale, "tags")} class="pill">
+          {t.nav.tags}
+        </a>
+      </li>
+      <li>
+        <a href={getRelativeLocaleUrl(locale, "search")} class="pill">
+          {t.nav.search}
+        </a>
+      </li>
+    </ul>
+    <ul class="border-border border-t">
       {page.data.map(data => <Card {...data} />)}
     </ul>
   </Main>

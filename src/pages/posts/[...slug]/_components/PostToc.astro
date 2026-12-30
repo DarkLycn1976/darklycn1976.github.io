@@ -57,7 +57,7 @@ const items = buildTocTree(headings);
     let frame = 0;
 
     // The active section is the last heading that has scrolled above this line.
-    const READING_LINE = 96;
+    const READING_LINE = 136;
 
     function update() {
       frame = 0;
@@ -198,8 +198,8 @@ const items = buildTocTree(headings);
   }
   .toc-side > nav {
     position: sticky;
-    top: 2rem;
-    max-height: calc(100dvh - 4rem);
+    top: calc(var(--head) + 2rem);
+    max-height: calc(100dvh - var(--head) - 4rem);
     font-size: 0.875rem;
     line-height: 1.4;
   }

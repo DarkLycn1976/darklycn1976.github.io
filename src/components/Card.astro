@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { toTransitionName } from "@/utils/toTransitionName";
+import Arrow from "./Arrow.astro";
 import Datetime from "./Datetime.astro";
 
 type Props = {
@@ -13,19 +14,24 @@ const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 const { title, description, ...props } = data;
 ---
 
-<li class="my-6">
+<li class="border-border border-b" data-enter>
   <a
     href={getPostUrl(id, filePath, Astro.currentLocale)}
-    class:list={[
-      "text-accent inline-block text-lg font-medium",
-      "decoration-dashed underline-offset-4 hover:underline",
-      "focus-visible:no-underline focus-visible:underline-offset-0",
-    ]}
+    class="row grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-2 py-6 sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:py-7"
   >
-    <Heading transition:name={toTransitionName(id)}>
-      {title}
-    </Heading>
+    <Datetime
+      {...props}
+      class="self-start max-sm:col-span-2 max-sm:row-start-1 sm:pt-1.5"
+    />
+    <div class="shift">
+      <Heading
+        transition:name={toTransitionName(id)}
+        class="text-xl leading-snug font-medium text-balance sm:text-2xl"
+      >
+        {title}
+      </Heading>
+      <p class="text-muted-foreground mt-2 max-w-[68ch]">{description}</p>
+    </div>
+    <Arrow class="text-accent mt-1 size-6" />
   </a>
-  <Datetime {...props} />
-  <p>{description}</p>
 </li>

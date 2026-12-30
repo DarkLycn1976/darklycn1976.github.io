@@ -1,0 +1,59 @@
+---
+import { findings, projectOf, severityOf } from "@/utils/findings";
+---
+
+{/* Decoration: the same findings are listed in full further down */}
+<div class="ticker border-border border-b" aria-hidden="true">
+  <div class="track" data-ticker>
+    {
+      [0, 1].map(() => (
+        <ul>
+          {findings.map(finding => (
+            <li class={`sev-${severityOf(finding).toLowerCase()}`}>
+              <span class="sev-dot" />
+              <span class="display text-3xl normal-case">
+                {projectOf(finding)}
+              </span>
+              <span class="caption text-muted-foreground">{finding.id}</span>
+              <span class="caption sev-text">{finding.score.toFixed(1)}</span>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .ticker {
+    overflow: hidden;
+    mask: linear-gradient(90deg, #0000, #000 6%, #000 94%, #0000);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+  }
+  ul {
+    display: flex;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.1rem 1.75rem;
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .track {
+      animation: ticker 70s linear infinite;
+    }
+    .ticker[data-paused] .track {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes ticker {
+    to {
+      translate: -50%;
+    }
+  }
+</style>

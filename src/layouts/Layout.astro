@@ -7,6 +7,7 @@ import config from "@/config";
 import "@/styles/global.css";
 import CustomHead from "@/custom/Head.astro";
 import CustomBodyEnd from "@/custom/BodyEnd.astro";
+import CommandMenu from "@/components/CommandMenu.astro";
 
 type Props = {
   title?: string;
@@ -45,9 +46,14 @@ const rssHref = getAssetPath("rss.xml");
 
     <!-- Font -->
     <Font
-      cssVariable="--font-google-sans-code"
+      cssVariable="--font-barlow-condensed"
+      preload={[{ subset: "latin", weight: 700, style: "normal" }]}
+    />
+    <Font
+      cssVariable="--font-dm-sans"
       preload={[{ subset: "latin", weight: 400, style: "normal" }]}
     />
+    <Font cssVariable="--font-google-sans-code" />
 
     <!-- Primary meta -->
     <title>{title}</title>
@@ -118,8 +124,10 @@ const rssHref = getAssetPath("rss.xml");
     class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"
   >
     <slot />
+    <CommandMenu />
     <script>
       import "@/scripts/theme";
+      import "@/scripts/motion";
     </script>
     <CustomBodyEnd />
   </body>

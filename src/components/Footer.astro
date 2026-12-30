@@ -1,6 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import Socials from "./Socials.astro";
+import Arrow from "./Arrow.astro";
+import { getAssetPath } from "@/utils/withBase";
+import { contacts } from "@/data/profile";
 import config from "@/config";
 
 type Props = {
@@ -13,15 +15,37 @@ const currentYear = new Date().getFullYear();
 ---
 
 <footer
-  class:list={["app-layout", { "mt-auto": !noMarginTop }, className]}
+  id="contact"
+  class:list={["wide-layout", { "mt-auto": !noMarginTop }, className]}
   {...attrs}
 >
   <div
-    class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"
+    class="border-border mt-20 grid gap-x-16 gap-y-10 border-t pt-14 sm:mt-28 sm:pt-20 lg:grid-cols-[2fr_3fr]"
   >
-    <Socials />
-    <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
-      <span>&#169; {currentYear} {config.site.author}</span>
-    </div>
+    <h2 class="display text-6xl sm:text-8xl" data-enter="rise">
+      Get in touch<span class="text-accent">.</span>
+    </h2>
+    <ul class="border-border border-t">
+      {
+        contacts.map(({ name, handle, url }) => (
+          <li class="border-border border-b" data-enter>
+            <a href={url} class="row flex items-center gap-4 py-4 sm:py-5">
+              <span class="shift text-2xl sm:text-3xl">{name}</span>
+              <span class="text-muted-foreground ms-auto min-w-0 text-end text-sm wrap-anywhere">
+                {handle}
+              </span>
+              <Arrow class="text-accent size-6" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div
+    class="caption text-muted-foreground flex flex-wrap items-center gap-x-8 gap-y-2 py-10"
+  >
+    <span class="me-auto">&#169; {currentYear} {config.site.author}</span>
+    <a href={getAssetPath("rss.xml")} class="hover:text-accent py-1">RSS</a>
+    <a href="#top" class="hover:text-accent py-1">Back to top</a>
   </div>
 </footer>

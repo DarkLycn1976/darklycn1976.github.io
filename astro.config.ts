@@ -16,6 +16,7 @@ import {
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
+import { rehypeVersions } from "./src/utils/rehypeVersions";
 import {
   inlineTocDeprecation,
   rehypeInlineToc,
@@ -50,6 +51,7 @@ export default defineConfig({
         rehypeInlineToc,
         rehypeCallouts,
         rehypeTableWrapper,
+        rehypeVersions,
       ],
     }),
     shikiConfig: {
@@ -73,9 +75,27 @@ export default defineConfig({
       cssVariable: "--font-google-sans-code",
       provider: fontProviders.google(),
       fallbacks: ["monospace"],
-      weights: [300, 400, 500, 600, 700],
+      weights: [400, 500, 600],
       styles: ["normal", "italic"],
-      formats: ["woff", "ttf"],
+      formats: ["woff2", "ttf"],
+    },
+    {
+      name: "Barlow Condensed",
+      cssVariable: "--font-barlow-condensed",
+      provider: fontProviders.google(),
+      fallbacks: ["Impact", "sans-serif"],
+      weights: [700],
+      styles: ["normal"],
+      formats: ["woff2", "ttf"],
+    },
+    {
+      name: "DM Sans",
+      cssVariable: "--font-dm-sans",
+      provider: fontProviders.google(),
+      fallbacks: ["sans-serif"],
+      weights: [400, 500, 600, 700],
+      styles: ["normal", "italic"],
+      formats: ["woff2"],
     },
   ],
   env: {

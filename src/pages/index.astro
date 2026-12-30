@@ -1,164 +1,451 @@
 ---
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import IconRss from "@/assets/icons/IconRss.svg";
-import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import Socials from "@/components/Socials.astro";
+import Arrow from "@/components/Arrow.astro";
 import Card from "@/components/Card.astro";
-import LinkButton from "@/components/LinkButton.astro";
 import FindingRow from "@/components/FindingRow.astro";
-import Portrait from "@/components/Portrait.astro";
+import SectionHead from "@/components/SectionHead.astro";
+import Ticker from "@/components/Ticker.astro";
+import Wolf from "@/components/Wolf.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
-import { findings, hasCve } from "@/utils/findings";
+import {
+  SEVERITIES,
+  findings,
+  hasCve,
+  projects,
+  severityOf,
+} from "@/utils/findings";
+import { certifications, expertise, milestones, roles } from "@/data/profile";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-const { socials, posts: postsConfig } = config;
-
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
+const to = (path: string) => getRelativeLocaleUrl(locale, path);
 
-const posts = await getCollection("posts");
-const sortedPosts = getSortedPosts(posts);
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
-const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
-const cves = findings.filter(hasCve);
-const homePath = getRelativeLocaleUrl(locale, "");
+const posts = getSortedPosts(await getCollection("posts"));
+// Featured posts always make the list, which is then in date order
+const picks = getSortedPosts(
+  posts
+    .toSorted((a, b) => Number(!!b.data.featured) - Number(!!a.data.featured))
+    .slice(0, config.posts.perIndex)
+);
+
+const cves = findings.filter(hasCve).length;
+const counts = [
+  { count: cves, label: "CVEs published", href: to("cves") },
+  { count: projects.length, label: "Projects affected", href: "#work" },
+  { count: posts.length, label: "Blog posts", href: to("posts") },
+];
+
+const worst = (project: (typeof projects)[number]) =>
+  severityOf(project.findings[0]);
+const filters = SEVERITIES.filter(severity =>
+  projects.some(project => worst(project) === severity)
+);
+
+const [firstName, ...otherNames] = config.site.author.split(" ");
+const nameLines = [firstName, `${otherNames.join(" ")}.`];
 ---
 
-<Layout>
+<Layout title={`${config.site.author} | ${config.site.title}`}>
   <Header />
-  <main
-    id="main-content"
-    data-layout="index"
-    data-home-path={homePath}
-    class="app-layout my-1"
-  >
-    <section id="hero" class="border-border border-b pt-8 pb-6">
-      <div
-        class="my-4 flex gap-x-8 gap-y-5 max-sm:flex-col sm:my-8 sm:items-center sm:justify-between"
-      >
-        <h1
-          class="text-3xl leading-tight font-bold sm:text-5xl sm:leading-tight"
-        >
-          I read source code{" "}
-          <em class="text-accent block">until it breaks.</em>
+  <main id="main-content" data-layout="index" data-home-path={to("")}>
+    <section
+      class="hero wide-layout relative grid items-center lg:min-h-[calc(100svh-var(--head)-8.5rem)]"
+    >
+      <Wolf class="art" />
+      <div class="words relative">
+        <p class="caption text-muted-foreground" data-decode>{roles}</p>
+        <h1 class="display name mt-5">
+          <span class="sr-only">{config.site.author}</span>
+          {
+            nameLines.map((line, row) => (
+              <span class="block" aria-hidden="true">
+                {[...line].map((letter, i) => (
+                  <span
+                    class:list={["letter", { dot: letter === "." }]}
+                    style={`--i: ${row * nameLines[0].length + i}`}
+                  >
+                    {letter === " " ? "\u00a0" : letter}
+                  </span>
+                ))}
+              </span>
+            ))
+          }
         </h1>
-        <Portrait class="size-28 max-sm:order-first sm:size-44" />
-      </div>
-
-      <p>
-        I'm {config.site.author}, a product security engineer and bug bounty
-        hunter. I look for vulnerabilities in code I can read, and write up the
-        ones that go public: the root cause, the proof and the fix.
-      </p>
-      <p class="mt-2">
-        {findings.length} published findings, {
-          cves.length === findings.length ? "all" : `${cves.length} of them`
-        } with a CVE, are in the{" "}
-        <LinkButton
-          class="hover:text-accent underline decoration-dashed underline-offset-4"
-          href={getRelativeLocaleUrl(locale, "cves")}
+        <p class="caption text-muted-foreground mt-6">
+          Known online as <span class="text-accent normal-case"
+            >@DarkLycn1976</span
+          >
+        </p>
+        <p
+          class="mt-4 max-w-[34ch] text-xl leading-snug sm:text-2xl lg:max-w-[min(34ch,40vw)]"
         >
-          CVE ledger
-        </LinkButton>.
-      </p>
-      {
-        socials.length > 0 && (
-          <div class="mt-4 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
-              {t.home.socialLinks}:
-            </div>
-            <div class="flex items-center gap-1 max-sm:-ms-2">
-              <Socials />
-              <a
-                href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-                class="hover:text-accent inline-block p-2 sm:p-1"
-                title="RSS feed"
-              >
-                <IconRss class="size-6 stroke-2 opacity-90" />
-                <span class="sr-only">RSS feed</span>
-              </a>
-            </div>
-          </div>
-        )
-      }
+          I read source code until it breaks, then write up the root cause, the
+          proof and the fix.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#work" class="pill pill-filled">
+            See the CVEs <Arrow down class="size-4" />
+          </a>
+          <a href={to("posts")} class="pill">
+            Read the blog <Arrow class="size-4" />
+          </a>
+        </div>
+      </div>
     </section>
 
-    <section id="latest-cves" class="border-border border-b pt-12 pb-10">
-      <div class="flex items-baseline justify-between gap-4">
-        <h2 class="text-2xl font-semibold tracking-wide">
-          {t.home.latestCves}
-        </h2>
-        <LinkButton
-          href={getRelativeLocaleUrl(locale, "cves")}
-          class="text-sm whitespace-nowrap"
+    <div class="wide-layout">
+      <ul
+        class="border-border divide-border grid grid-cols-3 divide-x border-t"
+      >
+        {
+          counts.map(({ count, label, href }) => (
+            <li class="first:[&>a]:ps-0" data-enter>
+              <a
+                href={href}
+                class="group flex items-baseline gap-x-4 px-5 py-5 max-sm:flex-col max-sm:px-3"
+              >
+                <span
+                  class="display group-hover:text-accent text-5xl transition-colors"
+                  data-count
+                >
+                  {count}
+                </span>
+                <span class="text-muted-foreground max-sm:text-sm">
+                  {label}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div
+        class="caption border-border text-muted-foreground flex min-h-12 items-center justify-between gap-4 border-y"
+      >
+        <span>India <time id="clock"></time></span>
+        <button
+          id="motion"
+          hidden
+          class="hover:text-accent flex items-center gap-2 py-2"
         >
-          {t.home.allCves}
-          <IconArrowRight class="inline-block size-5 rtl:-rotate-180" />
-        </LinkButton>
+          <svg
+            viewBox="0 0 16 16"
+            class="size-3.5"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path class="when-playing" d="M4 3h3v10H4zM9 3h3v10H9z"></path>
+            <path class="when-paused" d="M4 2.5l9 5.5-9 5.5z"></path>
+          </svg>
+          <span class="when-playing">Pause</span>
+          <span class="when-paused">Play</span>
+        </button>
       </div>
-      <ul class="divide-border mt-2 divide-y">
-        {cves.slice(0, 3).map(finding => <FindingRow finding={finding} />)}
+    </div>
+
+    <Ticker />
+
+    <section id="work" class="wide-layout pt-20 sm:pt-32">
+      <SectionHead label="01 / Vulnerabilities" title="Selected work">
+        <div
+          class="filters flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter by highest severity"
+          hidden
+        >
+          {
+            ["All", ...filters].map(name => (
+              <button
+                class="pill pill-small"
+                data-filter={name}
+                aria-pressed={name === "All" ? "true" : "false"}
+              >
+                {name}
+              </button>
+            ))
+          }
+        </div>
+      </SectionHead>
+      <ol class="border-border border-t">
+        {
+          projects.map((project, index) => {
+            const severity = worst(project);
+            const total = project.findings.length;
+            return (
+              <li
+                class="border-border border-b"
+                data-severity={severity}
+                data-enter
+              >
+                <details class="project" name="project">
+                  <summary class="row grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 py-5 sm:grid-cols-[3rem_minmax(0,1fr)_8rem_9rem_auto] sm:py-6">
+                    <span class="caption text-muted-foreground max-sm:hidden">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h3 class="display shift text-5xl normal-case sm:text-7xl">
+                      {project.name}
+                    </h3>
+                    <span class="caption text-muted-foreground normal-case max-sm:row-start-2 max-sm:mt-2">
+                      {total === 1 ? "1 CVE" : `${total} CVEs`}
+                    </span>
+                    <span
+                      class={`caption sev-${severity.toLowerCase()} flex items-center gap-2 max-sm:row-start-2 max-sm:mt-2`}
+                    >
+                      <span class="sev-dot" aria-hidden="true" />
+                      <span class="sev-text">{severity}</span>
+                      <span class="tabular-nums">
+                        {project.findings[0].score.toFixed(1)}
+                      </span>
+                    </span>
+                    <Arrow class="text-accent size-7 justify-self-end max-sm:col-start-2 max-sm:row-start-1" />
+                  </summary>
+                  <ul class="divide-border border-border divide-y border-t pb-4 sm:ms-[4.5rem]">
+                    {project.findings.map(finding => (
+                      <FindingRow finding={finding} />
+                    ))}
+                  </ul>
+                </details>
+              </li>
+            );
+          })
+        }
+      </ol>
+      <a href={to("cves")} class="pill mt-8">
+        {t.home.allCves}
+        <Arrow class="size-4" />
+      </a>
+    </section>
+
+    <section id="blog" class="wide-layout pt-20 sm:pt-32">
+      <SectionHead label="02 / Write-ups" title="Blog" />
+      <ul class="border-border border-t">
+        {picks.map(post => <Card variant="h3" {...post} />)}
+      </ul>
+      <a href={to("posts")} class="pill mt-8">
+        {t.home.allPosts}
+        <Arrow class="size-4" />
+      </a>
+    </section>
+
+    <section id="expertise" class="wide-layout pt-20 sm:pt-32">
+      <SectionHead label="03 / Disciplines" title="Expertise" />
+      <ul class="border-border grid border-t lg:grid-cols-2">
+        {
+          expertise.map(({ name, text, tags }) => (
+            <li
+              class="field border-border relative border-b py-8 sm:py-10"
+              data-enter
+            >
+              <h3 class="text-2xl font-medium sm:text-3xl">{name}</h3>
+              <p class="text-muted-foreground mt-3 max-w-[52ch]">{text}</p>
+              <p class="mt-5 text-sm leading-relaxed">{tags.join(", ")}</p>
+            </li>
+          ))
+        }
       </ul>
     </section>
 
-    {
-      featuredPosts.length > 0 && (
-        <section
-          id="featured"
-          class:list={[
-            "pt-12 pb-6",
-            { "border-border border-b": recentPosts.length > 0 },
-          ]}
+    <section id="milestones" class="wide-layout pt-20 sm:pt-32">
+      <SectionHead label="04 / Recognition and experience" title="Milestones" />
+      <ol class="border-border border-t">
+        {
+          milestones.map(({ when, what, detail }) => (
+            <li
+              data-enter
+              class="border-border grid gap-x-6 gap-y-1 border-b py-5 sm:grid-cols-[12rem_minmax(0,1fr)_minmax(0,1fr)] sm:py-6"
+            >
+              <span class="caption text-muted-foreground sm:pt-1.5">
+                {when}
+              </span>
+              <h3 class="text-xl font-medium sm:text-2xl">{what}</h3>
+              <p class="text-muted-foreground sm:pt-1">{detail}</p>
+            </li>
+          ))
+        }
+        <li
+          data-enter
+          class="border-border grid gap-x-6 gap-y-1 border-b py-5 sm:grid-cols-[12rem_minmax(0,1fr)_minmax(0,1fr)] sm:py-6"
         >
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.featured}
-          </h2>
-          <ul>
-            {featuredPosts.map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.recentPosts}
-          </h2>
-          <ul>
-            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    <div class="my-8 text-center">
-      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
-        {t.home.allPosts}
-        <IconArrowRight class="inline-block rtl:-rotate-180" />
-      </LinkButton>
-    </div>
+          <span class="caption text-muted-foreground sm:pt-1.5">
+            Certifications
+          </span>
+          <h3 class="text-xl font-medium sm:text-2xl">
+            {certifications.listed.join(", ")}
+          </h3>
+          <p class="text-muted-foreground sm:pt-1">
+            {certifications.total} in total.
+          </p>
+        </li>
+      </ol>
+      <a href={to("about")} class="pill mt-8">
+        More about me <Arrow class="size-4" />
+      </a>
+    </section>
   </main>
   <Footer />
 </Layout>
 
 <script>
+  const clock = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    timeStyle: "medium",
+  });
+  let timer: ReturnType<typeof setInterval> | undefined;
+
   document.addEventListener("astro:page-load", () => {
-    const indexLayout = (document.querySelector("#main-content") as HTMLElement)
-      ?.dataset;
-    const baseRoot = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-    if (indexLayout?.layout) {
-      sessionStorage.setItem("backUrl", indexLayout.homePath ?? baseRoot);
-    }
+    clearInterval(timer);
+    const main = document.querySelector<HTMLElement>("[data-layout=index]");
+    if (!main) return;
+    sessionStorage.setItem("backUrl", main.dataset.homePath!);
+
+    const time = main.querySelector("#clock")!;
+    const show = () => (time.textContent = clock.format());
+    show();
+    timer = setInterval(show, 1000);
+
+    const filters = main.querySelector<HTMLElement>(".filters")!;
+    const buttons = [...filters.querySelectorAll("button")];
+    filters.hidden = false;
+    filters.addEventListener("click", event => {
+      const button = (event.target as Element).closest("button");
+      if (!button) return;
+      const wanted = button.dataset.filter;
+      for (const other of buttons)
+        other.setAttribute("aria-pressed", String(other === button));
+      let order = 0;
+      for (const row of main.querySelectorAll<HTMLElement>("[data-severity]")) {
+        row.hidden = wanted !== "All" && row.dataset.severity !== wanted;
+        // Hiding a row stops its entrance, so showing it plays that again
+        row.style.animationDelay = `${row.hidden ? 0 : order++ * 60}ms`;
+      }
+    });
   });
 </script>
+
+<style>
+  .name {
+    font-size: min(19vw, 34svh, 15rem);
+    line-height: 0.84;
+    margin-inline-start: -0.03em;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: clip;
+  }
+  .words {
+    padding-block-end: 2.5rem;
+  }
+  .hero :global(.art) {
+    width: min(100vw, 34rem);
+    margin: -0.5rem calc(50% - min(50vw, 17rem)) -2.5rem;
+  }
+  @media (width >= 64rem) {
+    .hero {
+      padding-block: 2.5rem;
+    }
+    .words {
+      padding-block-end: 0;
+      pointer-events: none;
+    }
+    .words :global(a) {
+      pointer-events: auto;
+    }
+    .name {
+      font-size: min(12.5vw, 24svh, 14rem);
+    }
+    .hero :global(.art) {
+      /* The ears always fit; only the faded lower edge may be cut */
+      --size: min(64vw, 100svh - var(--head) - 5.5rem, 58rem);
+      position: absolute;
+      inset-block-start: max(0px, 50% - var(--size) / 2);
+      inset-inline-end: max(-2vw, (100vw - 104rem) / 2);
+      width: var(--size);
+      margin: 0;
+    }
+  }
+
+  #motion:not([data-paused="true"]) .when-paused,
+  #motion[data-paused="true"] .when-playing {
+    display: none;
+  }
+
+  .project summary {
+    list-style: none;
+  }
+  .project summary::-webkit-details-marker {
+    display: none;
+  }
+  .project[open] summary :global(.arrow) {
+    rotate: 135deg;
+  }
+
+  /* The line above a field grows in the accent colour when you point at it */
+  .field::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 1px;
+    background: var(--accent);
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .field:hover::before {
+    scale: 1;
+  }
+  @media (width >= 64rem) {
+    .field:nth-child(odd) {
+      padding-inline-end: 3rem;
+      border-inline-end-width: 1px;
+    }
+    .field:nth-child(even) {
+      padding-inline-start: 3rem;
+    }
+  }
+
+  .letter {
+    display: inline-block;
+    color: color-mix(
+      in oklab,
+      var(--accent) calc(var(--near, 0) * 100%),
+      var(--foreground)
+    );
+  }
+  .letter.dot {
+    color: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .words > :not(h1) {
+      animation: enter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+      animation-delay: calc(350ms + sibling-index() * 70ms);
+    }
+    .letter {
+      translate: 0 calc(var(--near, 0) * -0.07em);
+      transition:
+        translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+        color 0.35s;
+      animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+      animation-delay: calc(var(--i) * 45ms);
+    }
+
+    /* Rows unfold to their real height */
+    .project {
+      interpolate-size: allow-keywords;
+    }
+    .project::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+        content-visibility 0.45s allow-discrete;
+    }
+    .project[open]::details-content {
+      block-size: auto;
+    }
+  }
+</style>

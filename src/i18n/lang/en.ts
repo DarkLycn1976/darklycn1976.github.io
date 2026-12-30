@@ -3,7 +3,7 @@ import type { UIStrings } from "../types";
 export default {
   nav: {
     home: "Home",
-    posts: "Writing",
+    posts: "Blog",
     cves: "CVEs",
     tags: "Tags",
     about: "About",
@@ -32,9 +32,8 @@ export default {
   home: {
     socialLinks: "Elsewhere",
     featured: "Featured",
-    recentPosts: "Recent writing",
+    recentPosts: "Recent posts",
     allPosts: "All posts",
-    latestCves: "Latest CVEs",
     allCves: "Full ledger",
   },
   footer: {
@@ -48,7 +47,7 @@ export default {
     tagsTitle: "Tags",
     tagsDesc: "All the tags used in posts.",
 
-    postsTitle: "Writing",
+    postsTitle: "Blog",
     postsDesc: "Write-ups of vulnerabilities I found, newest first.",
 
     archivesTitle: "Archives",

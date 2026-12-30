@@ -41,8 +41,10 @@ pnpm dev      # http://localhost:4321
 pnpm build    # type check, build and search index
 ```
 
-Every push to `main` publishes the site through `.github/workflows/deploy.yml`. The address, name and social links are in `astro-paper.config.ts`, and the colours are in `src/styles/theme.css`.
+Every push to `main` publishes the site through `.github/workflows/deploy.yml`. The address and name are in `astro-paper.config.ts`. The expertise, milestones, certifications and contact links on the home page are in `src/data/profile.ts`, the text of the About page is in `src/content/pages/about.md`, and the colours are in `src/styles/theme.css`.
+
+The wolf on the home page is `wolf-large.webp`, lit by `src/scripts/wolfScene.ts`. `wolf-depth.webp` is two pictures in one: the upper half says how near each part is, from black for the background to white for the tip of the nose, and the lower half is the wolf's outline. Another picture needs its own version of that file, and the position of its eyes set in the script.
 
 ## Credits
 
-Built on [AstroPaper](https://github.com/satnaing/astro-paper) by Sat Naing, under the MIT licence in `LICENSE`. The HackerOne icon is from [Simple Icons](https://simpleicons.org/).
+Built on [AstroPaper](https://github.com/satnaing/astro-paper) by Sat Naing, under the MIT licence in `LICENSE`.

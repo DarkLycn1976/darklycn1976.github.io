@@ -25,19 +25,6 @@ export default defineAstroPaperConfig({
     search: "pagefind",
     toc: true,
   },
-  socials: [
-    { name: "github", url: "https://github.com/DarkLycn1976" },
-    {
-      name: "linkedin",
-      url: "https://www.linkedin.com/in/krithik-babu-p",
-      linkTitle: "Krithik Babu P on LinkedIn",
-    },
-    {
-      name: "hackerone",
-      url: "https://hackerone.com/darklycn1976",
-      linkTitle: "darklycn1976 on HackerOne",
-    },
-  ],
   shareLinks: [
     { name: "x", url: "https://x.com/intent/post?url=" },
     {

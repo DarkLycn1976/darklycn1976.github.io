@@ -1,0 +1,117 @@
+---
+import { Image, getImage } from "astro:assets";
+import wolf from "@/assets/images/wolf-large.webp";
+import near from "@/assets/images/wolf-depth.webp";
+
+type Props = { class?: string };
+const { class: className } = Astro.props;
+
+const depth = await getImage({ src: near, width: 400, quality: 90 });
+---
+
+<div class:list={["wolf", className]} data-depth={depth.src}>
+  <Image
+    src={wolf}
+    alt="A black wolf in a hooded leather jacket, its eyes glowing in front of a full moon"
+    width={1200}
+    loading="eager"
+    fetchpriority="high"
+  />
+  <canvas width="0" height="0" aria-hidden="true"></canvas>
+</div>
+
+<script>
+  import { startWolfScene } from "@/scripts/wolfScene";
+
+  let leave: AbortController | undefined;
+
+  document.addEventListener("astro:before-swap", () => leave?.abort());
+  document.addEventListener("astro:page-load", async () => {
+    leave?.abort();
+    const figure = document.querySelector<HTMLElement>(".wolf");
+    const canvas = figure?.querySelector("canvas");
+    const picture = figure?.querySelector("img");
+    if (!figure || !canvas || !picture) return;
+
+    leave = new AbortController();
+    const { signal } = leave;
+    const depth = new Image();
+    depth.src = figure.dataset.depth!;
+    await Promise.all([picture.decode(), depth.decode()]).catch(() => {});
+    if (signal.aborted) return;
+
+    // The scene has its own signal, so that it can stop before the page does
+    const stop = new AbortController();
+    signal.addEventListener("abort", () => stop.abort());
+    const plain = () => {
+      figure.dataset.scene = "plain";
+      stop.abort();
+    };
+    const scene = await startWolfScene(
+      canvas,
+      picture,
+      depth,
+      stop.signal,
+      plain
+    );
+    if (signal.aborted) return;
+    if (scene) figure.dataset.scene = "live";
+    else plain();
+
+    // The button also stops the strip of findings below, so it is needed
+    // whenever either of the two moves
+    const button = document.querySelector<HTMLButtonElement>("#motion");
+    const ticker = document.querySelector(".ticker");
+    let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!button || (!scene && paused)) return;
+    const show = () => {
+      button.hidden = false;
+      button.dataset.paused = String(paused);
+      ticker?.toggleAttribute("data-paused", paused);
+    };
+    show();
+    button.addEventListener(
+      "click",
+      () => {
+        paused = !paused;
+        if (!stop.signal.aborted) scene?.toggle();
+        show();
+      },
+      { signal }
+    );
+  });
+</script>
+
+<style>
+  .wolf {
+    position: relative;
+    aspect-ratio: 1;
+  }
+  .wolf > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* The plain picture is for browsers that cannot run the scene */
+  img {
+    mask:
+      linear-gradient(90deg, #0000, #000 26%, #000 86%, #0000),
+      linear-gradient(#0000, #000 10%, #000 70%, #0000);
+    mask-composite: intersect;
+  }
+  :global([data-theme="light"]) img {
+    mix-blend-mode: multiply;
+  }
+  @media (scripting: enabled) {
+    .wolf:not([data-scene="plain"]) img {
+      opacity: 0;
+    }
+  }
+  canvas {
+    display: none;
+  }
+  .wolf[data-scene="live"] canvas {
+    display: block;
+  }
+</style>

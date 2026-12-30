@@ -1,32 +1,52 @@
 ---
 import { Image } from "astro:assets";
-import wolf from "@/assets/images/wolf.jpg";
-
-type Props = { class?: string };
-const { class: className } = Astro.props;
+import wolf from "@/assets/images/wolf-cutout.webp";
 ---
 
-<div
-  class:list={[
-    "portrait ring-border relative flex-none overflow-hidden rounded-full ring-1",
-    className,
-  ]}
->
-  <Image
-    src={wolf}
-    alt="A black wolf in a hooded leather jacket, its eyes glowing in front of a full moon"
-    width={200}
-    densities={[1, 2]}
-    quality={85}
-    loading="eager"
-    fetchpriority="high"
-    class="size-full object-cover"
-  />
-  <span class="glow" style="left: 27.9%; top: 41.6%" aria-hidden="true"></span>
-  <span class="glow" style="left: 42.1%; top: 39.7%" aria-hidden="true"></span>
+<div class="portrait">
+  <span class="moon" data-enter="moon" aria-hidden="true"></span>
+  <div class="figure" data-enter>
+    <Image
+      src={wolf}
+      alt="A black wolf in a hooded leather jacket, its eyes glowing in front of a full moon"
+      width={480}
+      densities={[1, 2]}
+      quality={85}
+      loading="eager"
+      fetchpriority="high"
+      class="size-full"
+    />
+    <span class="glow" style="left: 27.9%; top: 41.4%" aria-hidden="true"
+    ></span>
+    <span class="glow" style="left: 42.1%; top: 39.8%" aria-hidden="true"
+    ></span>
+  </div>
 </div>
 
 <style>
+  .portrait {
+    position: relative;
+    aspect-ratio: 1;
+  }
+  .figure {
+    position: absolute;
+    inset: 0;
+    mask:
+      linear-gradient(#000 62%, #0000 97%),
+      linear-gradient(90deg, #0000, #000 12% 88%, #0000);
+    mask-composite: intersect;
+  }
+  .moon {
+    position: absolute;
+    inset: 4% 12% 16% 8%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 62% 30%,
+      light-dark(#ffffff, #b9bab6),
+      light-dark(#cfd0cd, #4a4a48) 75%
+    );
+    mask: linear-gradient(#000 45%, #0000 98%);
+  }
   .glow {
     position: absolute;
     width: 17%;
@@ -34,7 +54,7 @@ const { class: className } = Astro.props;
     translate: -50% -50%;
     background: radial-gradient(closest-side, #f1f4d0, transparent);
     mix-blend-mode: screen;
-    opacity: 0.25;
+    opacity: 0.4;
   }
   @media (prefers-reduced-motion: no-preference) {
     .glow {
@@ -43,7 +63,7 @@ const { class: className } = Astro.props;
   }
   @keyframes glow {
     50% {
-      opacity: 0.85;
+      opacity: 0.95;
     }
   }
 </style>

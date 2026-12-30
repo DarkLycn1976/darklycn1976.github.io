@@ -7,12 +7,17 @@ import config from "@/config";
 
 const EYES = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 16" width="100" height="40" fill="#eaefb8" fill-rule="evenodd"><path d="M1 1L17 9.5C14.5 14 3 14.5 1 1ZM9.3 7.2C8 8.8 8 10.6 9.3 12.1 10.6 10.8 10.7 9 9.3 7.2Z"/><path d="M39 1L23 9.5C25.5 14 37 14.5 39 1ZM30.7 7.2C32 8.8 32 10.6 30.7 12.1 29.4 10.8 29.3 9 30.7 7.2Z"/></svg>`;
 
-async function loadFont(weight: 400 | 700, url: APIContext["url"]) {
-  const path = getFontPathByWeight(fontData["--font-google-sans-code"], weight);
+async function loadFont(
+  name: "Google Sans Code" | "Barlow Condensed",
+  variable: "--font-google-sans-code" | "--font-barlow-condensed",
+  weight: 400 | 700,
+  url: APIContext["url"]
+) {
+  const path = getFontPathByWeight(fontData[variable], weight);
   if (path === undefined) throw new Error("Cannot find the font path.");
   const response = await fetch(experimental_getFontFileURL(path, url));
   return {
-    name: "Google Sans Code",
+    name,
     data: await response.arrayBuffer(),
     weight,
     style: "normal" as const,
@@ -25,11 +30,29 @@ const div = (style: Record<string, unknown>, children: unknown) => ({
   props: { style: { display: "flex", ...style }, children },
 });
 
+/** The wolf, fading into the card on every side but the right */
+async function wolf() {
+  const size = 630;
+  const fade = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><defs><linearGradient id="x"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff"/></linearGradient><linearGradient id="y" x2="0" y2="1"><stop offset=".55" stop-color="#fff"/><stop offset=".92" stop-color="#000"/></linearGradient><mask id="m"><rect width="100%" height="100%" fill="url(#y)"/></mask></defs><rect width="100%" height="100%" fill="url(#x)" mask="url(#m)"/></svg>`;
+  const glow = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><defs><radialGradient id="g"><stop stop-color="#f1f4d0"/><stop offset=".3" stop-color="#eaefb8" stop-opacity=".55"/><stop offset="1" stop-color="#eaefb8" stop-opacity="0"/></radialGradient></defs><g fill="url(#g)"><ellipse cx="${size * 0.279}" cy="${size * 0.414}" rx="46" ry="30"/><ellipse cx="${size * 0.421}" cy="${size * 0.398}" rx="50" ry="32"/></g></svg>`;
+  const lit = await sharp("src/assets/images/wolf-large.webp")
+    .resize(size)
+    .composite([{ input: Buffer.from(glow), blend: "screen" }])
+    .png()
+    .toBuffer();
+  return sharp(lit)
+    .ensureAlpha()
+    .composite([{ input: Buffer.from(fade), blend: "dest-in" }])
+    .png()
+    .toBuffer();
+}
+
 /** Social card: the eyes, a heading, and one line of small text */
 export async function renderOgImage(
   heading: string,
   caption: string,
-  url: APIContext["url"]
+  url: APIContext["url"],
+  withWolf = false
 ) {
   const svg = await satori(
     div(
@@ -45,6 +68,20 @@ export async function renderOgImage(
         fontFamily: "Google Sans Code",
       },
       [
+        ...(withWolf
+          ? [
+              {
+                key: null,
+                type: "img",
+                props: {
+                  src: `data:image/png;base64,${(await wolf()).toString("base64")}`,
+                  width: 630,
+                  height: 630,
+                  style: { position: "absolute", top: 0, right: 0 },
+                },
+              },
+            ]
+          : []),
         {
           key: null,
           type: "img",
@@ -56,14 +93,19 @@ export async function renderOgImage(
         },
         div(
           {
-            fontSize: heading.length > 60 ? 54 : 68,
+            fontFamily: "Barlow Condensed",
+            position: "relative",
+            fontSize: withWolf ? 116 : heading.length > 60 ? 88 : 128,
             fontWeight: 700,
-            lineHeight: 1.2,
+            lineHeight: 0.98,
+            letterSpacing: "-0.02em",
+            maxWidth: withWolf ? 560 : "100%",
           },
           heading
         ),
         div(
           {
+            position: "relative",
             justifyContent: "space-between",
             gap: 48,
             fontSize: 26,
@@ -80,7 +122,10 @@ export async function renderOgImage(
       width: 1200,
       height: 630,
       embedFont: true,
-      fonts: await Promise.all([loadFont(400, url), loadFont(700, url)]),
+      fonts: await Promise.all([
+        loadFont("Google Sans Code", "--font-google-sans-code", 400, url),
+        loadFont("Barlow Condensed", "--font-barlow-condensed", 700, url),
+      ]),
     }
   );
 

@@ -12,21 +12,23 @@ const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
 ---
 
-<Layout title={`${t.notFound.title} | ${config.site.title}`}>
+<Layout
+  title={`${t.notFound.title} | ${config.site.title}`}
+  canonicalURL={new URL("404.html", Astro.site).href}
+>
   <Header />
 
   <main
     id="main-content"
     class="app-layout my-1 flex flex-1 items-center justify-center"
   >
-    <div class="mb-14 flex flex-col items-center justify-center">
-      <h1 class="text-accent text-9xl font-bold">404</h1>
-      <Eyes class="text-accent mt-6 h-8 w-auto" />
+    <div class="mb-14 flex flex-col items-center justify-center pt-16">
+      <h1 data-enter="rise" class="display text-[12rem] sm:text-[18rem]">
+        404
+      </h1>
+      <Eyes class="text-accent mt-2 h-8 w-auto" />
       <p class="mt-4 text-2xl sm:text-3xl">{t.notFound.message}</p>
-      <LinkButton
-        href={getRelativeLocaleUrl(locale, "")}
-        class="my-6 text-lg underline decoration-dashed underline-offset-8"
-      >
+      <LinkButton href={getRelativeLocaleUrl(locale, "")} class="pill mt-8">
         {t.notFound.goHome}
       </LinkButton>
     </div>

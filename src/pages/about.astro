@@ -4,6 +4,7 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
+import Portrait from "@/components/Portrait.astro";
 import Footer from "@/components/Footer.astro";
 import config from "@/config";
 
@@ -28,9 +29,104 @@ const { Content } = await render(about);
 
   <Breadcrumb />
 
-  <Main pageTitle={about.data.title} class="app-prose">
-    <Content />
+  <Main pageTitle={about.data.title}>
+    <div class="relative">
+      <div
+        class="w-[min(100%,20rem)] max-lg:-ms-4 max-lg:mb-8 lg:absolute lg:end-0 lg:-top-56 lg:w-[min(38vw,32rem)]"
+      >
+        <Portrait />
+      </div>
+      <div class="about app-prose text-lg">
+        <Content />
+      </div>
+    </div>
   </Main>
 
   <Footer />
 </Layout>
+
+<style is:global>
+  /* The Markdown page set like the rest of the site: names left, rows right */
+  .about.app-prose {
+    max-width: none;
+
+    > p:first-child {
+      margin-block: 0 1.25rem;
+      font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+      line-height: 1.35;
+    }
+    > h2 {
+      margin: 3.5rem 0 1.25rem;
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    > ul {
+      margin: 0 0 1.5rem;
+      padding: 0;
+      list-style: none;
+    }
+    > .table-wrapper {
+      margin: 0 0 1.5rem;
+    }
+    > ul > li,
+    td {
+      margin: 0;
+      padding: 1rem 0;
+      border: 0;
+      border-top: 1px solid var(--border);
+      font-size: 1.125rem;
+      line-height: 1.5;
+    }
+    > ul,
+    tbody {
+      border-bottom: 1px solid var(--border);
+    }
+    li strong {
+      display: block;
+      font-size: 1.375rem;
+      font-weight: 500;
+    }
+    li:has(strong) {
+      color: var(--muted-foreground);
+    }
+    /* Kept for screen readers; the rows speak for themselves */
+    thead {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+    td + td {
+      padding-inline-start: 1.5rem;
+      color: var(--muted-foreground);
+      text-align: end;
+      white-space: nowrap;
+    }
+
+    @media (width >= 64rem) {
+      display: grid;
+      grid-template-columns: 22rem minmax(0, 1fr);
+
+      > * {
+        grid-column: 2;
+      }
+      > p {
+        margin-block: 0 1.25rem;
+      }
+      > :nth-child(-n + 2) {
+        grid-column: 1 / -1;
+        max-width: min(44rem, 100% - min(38vw, 32rem));
+      }
+      > h2 {
+        grid-column: 1;
+        margin: 0;
+        padding-top: 4.5rem;
+      }
+      > h2 + :is(ul, .table-wrapper) {
+        margin-top: 4.5rem;
+      }
+    }
+  }
+</style>

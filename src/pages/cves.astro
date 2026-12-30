@@ -23,10 +23,11 @@ const description =
   <Header />
   <Breadcrumb />
 
-  <Main pageTitle="CVEs" pageDesc={description}>
-    <div class="mb-10">
+  <Main pageTitle="CVE ledger" pageDesc={description}>
+    <div class="mb-14">
       <div
         class="flex h-1.5 gap-0.5 overflow-hidden rounded-full"
+        data-enter="grow"
         aria-hidden="true"
       >
         {
@@ -63,7 +64,7 @@ const description =
     </div>
 
     <div
-      class="text-muted-foreground border-border grid-cols-[11rem_minmax(0,1fr)_5.5rem_2.5rem] gap-x-5 border-b pb-2 text-sm max-sm:hidden sm:grid"
+      class="text-muted-foreground border-border caption grid-cols-[11rem_minmax(0,1fr)_6rem_3rem] gap-x-5 border-b pb-3 max-sm:hidden sm:grid"
       aria-hidden="true"
     >
       <span>ID</span>
@@ -74,10 +75,10 @@ const description =
 
     {
       [...byYear].map(([year, items]) => (
-        <section class="mt-8">
-          <h2 class="flex items-baseline gap-2 text-lg font-semibold">
+        <section class="mt-10">
+          <h2 class="display mb-3 flex items-baseline gap-3 text-5xl">
             {year}
-            <span class="text-muted-foreground text-sm font-normal tabular-nums">
+            <span class="caption text-muted-foreground font-normal tracking-normal">
               {items.length}
             </span>
           </h2>
@@ -90,7 +91,7 @@ const description =
       ))
     }
 
-    <p class="text-muted-foreground my-8 text-sm">
+    <p class="text-muted-foreground mt-8 max-w-[68ch] text-sm">
       Scores are CVSS 3.1, from the CVE record or, where there is no CVE yet,
       from the advisory. More reports are in coordinated disclosure and will
       appear here once they are public.

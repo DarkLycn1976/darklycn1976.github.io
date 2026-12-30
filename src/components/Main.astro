@@ -16,14 +16,20 @@ const backUrl = config.features.showBackButton
   : getRelativeLocaleUrl(locale, "");
 ---
 
-<main
-  data-backUrl={backUrl}
-  id="main-content"
-  class:list={["app-layout pb-4", className]}
->
-  <h1 class="text-2xl font-semibold sm:text-3xl">{pageTitle}</h1>
-  <p class="mt-2 mb-6 italic">{pageDesc}</p>
-  <slot />
+<main data-backUrl={backUrl} id="main-content" class="wide-layout">
+  <div class="mt-5 mb-10 sm:mb-14">
+    <h1 class="display text-7xl sm:text-9xl" data-enter="rise">
+      {pageTitle}<span class="text-accent" aria-hidden="true">.</span>
+    </h1>
+    {
+      pageDesc && (
+        <p class="text-muted-foreground mt-5 max-w-[60ch] text-lg" data-enter>
+          {pageDesc}
+        </p>
+      )
+    }
+  </div>
+  <div class={className}><slot /></div>
 </main>
 
 <script>

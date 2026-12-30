@@ -18,21 +18,22 @@ const links = [
 ---
 
 <li
-  class="grid grid-cols-[1fr_auto] gap-x-5 gap-y-1.5 py-4 sm:grid-cols-[11rem_minmax(0,1fr)_5.5rem_2.5rem]"
+  data-enter
+  class="grid grid-cols-[1fr_auto] gap-x-5 gap-y-1.5 py-4 sm:grid-cols-[11rem_minmax(0,1fr)_6rem_3rem]"
 >
   <a
     href={recordUrl(finding)}
-    class="text-muted-foreground hover:text-accent text-sm leading-6 whitespace-nowrap decoration-dashed underline-offset-4 hover:underline"
+    class="text-muted-foreground hover:text-accent font-mono text-sm leading-6 whitespace-nowrap decoration-dashed underline-offset-4 hover:underline"
   >
     {id}
   </a>
 
   <div class="max-sm:order-last max-sm:col-span-2">
-    <p class="leading-6 font-medium">{title}</p>
+    <p class="text-lg leading-6 font-medium">{title}</p>
     <p
       class="text-muted-foreground mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm"
     >
-      <span>{affected}</span>
+      <span class="version">{affected}</span>
       {
         links.map(({ label, href }) => (
           <a
@@ -56,12 +57,12 @@ const links = [
   >
     <span class="sev-dot" aria-hidden="true"></span>
     <span class="sev-text">{severity}</span>
-    <span class="text-foreground ms-1 tabular-nums sm:hidden">
+    <span class="text-foreground version ms-1 sm:hidden">
       {score.toFixed(1)}
     </span>
   </div>
 
-  <span class="text-right text-sm leading-6 tabular-nums max-sm:hidden">
+  <span class="version text-right text-sm leading-6 max-sm:hidden">
     {score.toFixed(1)}
   </span>
 </li>
