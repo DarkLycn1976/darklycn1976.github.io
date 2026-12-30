@@ -4,6 +4,7 @@
  * button. With reduced motion a scene only changes when a step is chosen.
  */
 import type { Step } from "@/data/scenarios";
+import { onPage } from "./onPage";
 
 /** Milliseconds: the journey, and how long each step stays */
 const JOURNEY = 950;
@@ -128,12 +129,7 @@ function play(scene: HTMLElement, signal: AbortSignal) {
   });
 }
 
-let leave: AbortController | undefined;
-
-document.addEventListener("astro:before-swap", () => leave?.abort());
-document.addEventListener("astro:page-load", () => {
-  leave?.abort();
-  leave = new AbortController();
+onPage(signal => {
   for (const scene of document.querySelectorAll<HTMLElement>(".scene"))
-    play(scene, leave.signal);
+    play(scene, signal);
 });

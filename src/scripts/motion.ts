@@ -3,6 +3,8 @@
  * holds back what is below the screen until it scrolls into view. Without
  * scripts, or with reduced motion, everything is simply there.
  */
+import { onPage } from "./onPage";
+
 const ENTERING =
   "[data-enter], .app-prose > :is(h2, h3, ul, ol, div, figure, blockquote)";
 const NOISE = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/<>#";
@@ -163,13 +165,7 @@ function progress(signal: AbortSignal) {
   addEventListener("resize", show, { signal });
 }
 
-let leave: AbortController | undefined;
-
-document.addEventListener("astro:before-swap", () => leave?.abort());
-document.addEventListener("astro:page-load", () => {
-  leave?.abort();
-  leave = new AbortController();
-  const { signal } = leave;
+onPage(signal => {
   progress(signal);
   if (reduced.matches) return;
   enterOnScroll(signal);

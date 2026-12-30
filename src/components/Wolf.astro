@@ -27,20 +27,15 @@ const outline = await getImage({ src: alone, width: 800, quality: 60 });
 </div>
 
 <script>
+  import { onPage } from "@/scripts/onPage";
   import { startWolfScene } from "@/scripts/wolfScene";
 
-  let leave: AbortController | undefined;
-
-  document.addEventListener("astro:before-swap", () => leave?.abort());
-  document.addEventListener("astro:page-load", async () => {
-    leave?.abort();
+  onPage(async signal => {
     const figure = document.querySelector<HTMLElement>(".wolf");
     const canvas = figure?.querySelector("canvas");
     const picture = figure?.querySelector("img");
     if (!figure || !canvas || !picture) return;
 
-    leave = new AbortController();
-    const { signal } = leave;
     const depth = new Image();
     depth.src = figure.dataset.depth!;
     await Promise.all([picture.decode(), depth.decode()]).catch(() => {});
@@ -115,7 +110,10 @@ const outline = await getImage({ src: alone, width: 800, quality: 60 });
       var(--outline) center / 100% 100%,
       linear-gradient(90deg, #000 86%, #0000),
       linear-gradient(#000 62%, #0000);
+    mask-repeat: no-repeat;
     mask-composite: intersect;
+    /* Or its edge shows as a hairline at some zoom levels */
+    clip-path: inset(0 0.5%);
     mix-blend-mode: normal;
   }
   @media (scripting: enabled) {

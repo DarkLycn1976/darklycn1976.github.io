@@ -293,14 +293,14 @@ const nameLines = [firstName, `${otherNames.join(" ")}.`];
 </Layout>
 
 <script>
+  import { onPage } from "@/scripts/onPage";
+
   const clock = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Kolkata",
     timeStyle: "medium",
   });
-  let timer: ReturnType<typeof setInterval> | undefined;
 
-  document.addEventListener("astro:page-load", () => {
-    clearInterval(timer);
+  onPage(signal => {
     const main = document.querySelector<HTMLElement>("[data-layout=index]");
     if (!main) return;
     sessionStorage.setItem("backUrl", main.dataset.homePath!);
@@ -308,7 +308,8 @@ const nameLines = [firstName, `${otherNames.join(" ")}.`];
     const time = main.querySelector("#clock")!;
     const show = () => (time.textContent = clock.format());
     show();
-    timer = setInterval(show, 1000);
+    const timer = setInterval(show, 1000);
+    signal.addEventListener("abort", () => clearInterval(timer));
 
     const filters = main.querySelector<HTMLElement>(".filters")!;
     const buttons = [...filters.querySelectorAll("button")];
