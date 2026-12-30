@@ -47,6 +47,18 @@ import wolf from "@/assets/images/wolf-cutout.webp";
     );
     mask: linear-gradient(#000 45%, #0000 98%);
   }
+  /* Clouds that drift past in front of it */
+  .moon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(38% 9% at 30% 34%, #0b0a0a66, transparent),
+      radial-gradient(30% 7% at 62% 52%, #0b0a0a59, transparent),
+      radial-gradient(42% 10% at 88% 24%, #0b0a0a4d, transparent);
+    background-size: 200% 100%;
+  }
   .glow {
     position: absolute;
     width: 17%;
@@ -59,6 +71,14 @@ import wolf from "@/assets/images/wolf-cutout.webp";
   @media (prefers-reduced-motion: no-preference) {
     .glow {
       animation: glow 6s ease-in-out infinite;
+    }
+    .moon::after {
+      animation: clouds 26s linear infinite;
+    }
+  }
+  @keyframes clouds {
+    to {
+      background-position-x: -200%;
     }
   }
   @keyframes glow {

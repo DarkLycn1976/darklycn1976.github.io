@@ -57,6 +57,8 @@
 
 /* Height of the part of the header that stays on screen */
 :root {
+  /* Beyond 1920 by 960 the whole page grows with the window */
+  font-size: max(100%, min(100vw / 120, 100svh / 60));
   --head: 0px;
   scroll-padding-top: calc(var(--head) + 1.5rem);
 }

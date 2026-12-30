@@ -16,6 +16,7 @@ function play(scene: HTMLElement, signal: AbortSignal) {
   const steps = items.map(item => JSON.parse(item.dataset.step!) as Step);
   const places = [...scene.querySelectorAll<HTMLElement>(".place")];
   const packet = scene.querySelector<HTMLElement>(".packet")!;
+  const rail = scene.querySelector<HTMLElement>(".rail")!;
   const wire = scene.querySelector<HTMLElement>(".wire")!;
   const toggle = scene.querySelector<HTMLButtonElement>(".toggle")!;
 
@@ -30,7 +31,6 @@ function play(scene: HTMLElement, signal: AbortSignal) {
     button.type = "button";
     button.textContent = item.textContent!.trim();
     button.addEventListener("click", () => {
-      wanted = false;
       show(i);
     });
     item.replaceChildren(button);
@@ -65,6 +65,7 @@ function play(scene: HTMLElement, signal: AbortSignal) {
     wire.replaceChildren(code);
     for (const place of places) delete place.dataset.busy;
     delete packet.dataset.moving;
+    delete rail.dataset.way;
 
     if (still.matches) {
       marksUpTo(index);
@@ -74,11 +75,15 @@ function play(scene: HTMLElement, signal: AbortSignal) {
       void packet.offsetWidth;
       if (from === to) places[to].dataset.busy = "";
       else {
+        const way = String(Math.sign(to - from));
+        packet.style.setProperty("--way", way);
+        rail.dataset.way = way;
         packet.dataset.moving = "";
         packet.style.setProperty("--at", String(to));
       }
       arrival = window.setTimeout(() => {
         delete packet.dataset.moving;
+        delete rail.dataset.way;
         marksUpTo(index);
       }, JOURNEY);
     }

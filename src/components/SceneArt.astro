@@ -9,7 +9,7 @@ const rack = [20, 48, 76];
 <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2">
   {
     art === "attacker" && (
-      <>
+      <g class="breathe">
         <path
           class="solid"
           d="M60 12C37 12 27 34 25 60 23 78 15 92 11 108H109C105 92 97 78 95 60 93 34 83 12 60 12Z"
@@ -18,11 +18,13 @@ const rack = [20, 48, 76];
           class="void"
           d="M60 28C45 28 38 42 38 58S48 88 60 88 82 74 82 58 75 28 60 28Z"
         />
-        <path class="eye" d="M43 53 57 60C55 65 45 65 43 53Z" />
-        <path class="eye" d="M77 53 63 60C65 65 75 65 77 53Z" />
+        <g class="glance">
+          <path class="eye" d="M43 53 57 60C55 65 45 65 43 53Z" />
+          <path class="eye" d="M77 53 63 60C65 65 75 65 77 53Z" />
+        </g>
         <path class="solid" d="M35 82H85L91 108H29Z" />
-        <path d="M54 95H66" />
-      </>
+        <path class="typed" pathLength="100" d="M46 95H74" />
+      </g>
     )
   }
   {
@@ -33,11 +35,13 @@ const rack = [20, 48, 76];
           <circle class="led" cx="33" cy={y + 12} r="3" />
           {art === "hostile" && i === 0 ? (
             <>
-              <path class="eye" d="M52 27 65 33C63 38 54 38 52 27Z" />
-              <path class="eye" d="M88 27 75 33C77 38 86 38 88 27Z" />
+              <g class="glance">
+                <path class="eye" d="M52 27 65 33C63 38 54 38 52 27Z" />
+                <path class="eye" d="M88 27 75 33C77 38 86 38 88 27Z" />
+              </g>
             </>
           ) : (
-            <path d={`M52 ${y + 12}H88`} opacity=".4" />
+            <path class="traffic" d={`M52 ${y + 12}H88`} opacity=".5" />
           )}
         </g>
       ))
@@ -52,6 +56,7 @@ const rack = [20, 48, 76];
           <circle cx="30" cy="25" r="2.5" />
           <circle cx="39" cy="25" r="2.5" />
         </g>
+        <path class="scan" d="M13 38H107" />
       </>
     )
   }
@@ -79,7 +84,7 @@ const rack = [20, 48, 76];
       <>
         <path class="solid" d="M26 12H74L96 34V108H26Z" />
         <path d="M74 12V34H96" />
-        <g class="glint">
+        <g class="glint key">
           <circle cx="48" cy="68" r="10" />
           <path d="M58 68H82M74 68V77M82 68V75" />
         </g>
@@ -90,7 +95,7 @@ const rack = [20, 48, 76];
     art === "internal" && (
       <>
         <path
-          class="solid"
+          class="solid guard"
           stroke-dasharray="5 5"
           d="M60 8 106 24V60C106 86 86 104 60 114 34 104 14 86 14 60V24Z"
         />
@@ -98,7 +103,7 @@ const rack = [20, 48, 76];
           <g class="unit" style={`--i: ${i}`}>
             <rect class="void" x="36" y={y} width="48" height="18" rx="4" />
             <circle class="led" cx="46" cy={y + 9} r="2.5" />
-            <path d={`M58 ${y + 9}H76`} opacity=".4" />
+            <path class="traffic" d={`M58 ${y + 9}H76`} opacity=".5" />
           </g>
         ))}
       </>
@@ -110,7 +115,10 @@ const rack = [20, 48, 76];
         <rect class="solid" x="10" y="18" width="100" height="68" rx="7" />
         <path d="M46 106H74M60 86V106" />
         <g class="glint">
-          <path d="M26 40 38 50 26 60M46 62H64" />
+          <path d="M26 34 36 43 26 52" />
+          <path class="typed" pathLength="100" d="M44 52H92" />
+          <path class="typed late" pathLength="100" d="M26 68H72" />
+          <path class="cursor" d="M82 62V73" />
         </g>
       </>
     )
@@ -123,9 +131,11 @@ const rack = [20, 48, 76];
           d="M18 28V92C18 101 37 108 60 108S102 101 102 92V28"
         />
         <ellipse class="solid" cx="60" cy="28" rx="42" ry="15" />
+        <path class="ring" d="M18 50C18 59 37 65 60 65S102 59 102 50" />
         <path
-          d="M18 50C18 59 37 65 60 65S102 59 102 50M18 72C18 81 37 87 60 87S102 81 102 72"
-          opacity=".5"
+          class="ring"
+          style="--i: 1"
+          d="M18 72C18 81 37 87 60 87S102 81 102 72"
         />
       </>
     )
@@ -138,8 +148,9 @@ const rack = [20, 48, 76];
         {[28, 45, 62, 79].map(y => (
           <path d={`M17 ${y}H31`} />
         ))}
-        <path d="M50 74H86M50 86H74" opacity=".4" />
-        <g class="glint">
+        <path class="typed" pathLength="100" d="M50 74H86" opacity=".6" />
+        <path class="typed late" pathLength="100" d="M50 86H74" opacity=".6" />
+        <g class="glint quote">
           <path d="M58 36C54 40 54 46 58 48M58 48H52V42M76 36C72 40 72 46 76 48M76 48H70V42" />
         </g>
       </>
@@ -162,9 +173,10 @@ const rack = [20, 48, 76];
     fill: light-dark(#dcdddc, #050505);
   }
   .eye {
-    fill: #ff5a52;
-    stroke: none;
-    filter: drop-shadow(0 0 4px #ff5a52);
+    fill: var(--sev);
+    stroke: color-mix(in srgb, var(--sev) 32%, transparent);
+    stroke-width: 5;
+    paint-order: stroke;
   }
   .led,
   .dots circle {
@@ -183,5 +195,163 @@ const rack = [20, 48, 76];
     opacity: 0;
     stroke: var(--led);
     stroke-width: 2.5;
+  }
+
+  .scan {
+    stroke: var(--led, light-dark(#51571a, #eaefb8));
+    opacity: 0;
+  }
+  .cursor {
+    stroke-width: 4;
+  }
+
+  /* --run comes from Scenario.astro: paused until the scene plays */
+  @media (prefers-reduced-motion: no-preference) {
+    .breathe {
+      animation: breathe 3.6s ease-in-out infinite var(--run);
+    }
+    .glance {
+      animation: glance 6.4s ease-in-out infinite var(--run);
+    }
+    .eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blink 4.3s infinite var(--run);
+    }
+    .led,
+    .dots circle {
+      animation: led 1.3s steps(2, jump-none) calc(var(--i, 0) * -0.45s)
+        infinite var(--run);
+    }
+    .dots circle:nth-child(2) {
+      --i: 1;
+    }
+    .dots circle:nth-child(3) {
+      --i: 2;
+    }
+    .traffic {
+      stroke-dasharray: 7 5;
+      animation: flow 3.5s linear infinite var(--run);
+      animation-delay: calc(var(--i, 0) * -0.23s);
+    }
+    .guard {
+      animation: flow 5s linear infinite var(--run);
+    }
+    .scan {
+      animation: scan 2.6s ease-in-out infinite var(--run);
+    }
+    .beat {
+      stroke-dasharray: 60 40;
+      animation: beat 1.6s linear infinite var(--run);
+    }
+    .typed {
+      stroke-dasharray: 100;
+      animation: type 3.2s steps(9) infinite var(--run);
+    }
+    .late {
+      animation-delay: -2.7s;
+    }
+    .cursor {
+      animation: led 0.9s steps(2, jump-none) infinite var(--run);
+    }
+    .key {
+      transform-origin: 48px 68px;
+      animation: turn 2.8s ease-in-out infinite var(--run);
+    }
+    .ring {
+      animation: sink 2.4s ease-in-out calc(var(--i, 0) * -0.6s) infinite
+        var(--run);
+    }
+    .quote {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: quote 2.2s ease-in-out infinite var(--run);
+    }
+  }
+  @keyframes breathe {
+    50% {
+      translate: 0 -2.5px;
+    }
+  }
+  @keyframes glance {
+    0%,
+    30%,
+    100% {
+      translate: 0;
+    }
+    38%,
+    55% {
+      translate: -3px 0;
+    }
+    63%,
+    82% {
+      translate: 3px 0;
+    }
+  }
+  @keyframes blink {
+    0%,
+    92%,
+    100% {
+      scale: 1;
+    }
+    96% {
+      scale: 1 0.08;
+    }
+  }
+  @keyframes led {
+    to {
+      opacity: 0.25;
+    }
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -60;
+    }
+  }
+  @keyframes scan {
+    0% {
+      opacity: 0;
+    }
+    15%,
+    85% {
+      opacity: 0.7;
+    }
+    100% {
+      translate: 0 62px;
+      opacity: 0;
+    }
+  }
+  @keyframes beat {
+    from {
+      stroke-dashoffset: 100;
+    }
+  }
+  @keyframes type {
+    0%,
+    45% {
+      stroke-dashoffset: 0;
+    }
+    46% {
+      stroke-dashoffset: 100;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes turn {
+    50% {
+      rotate: -24deg;
+    }
+  }
+  @keyframes sink {
+    50% {
+      translate: 0 5px;
+    }
+  }
+  @keyframes quote {
+    50% {
+      translate: 0 -3px;
+      scale: 1.18;
+    }
   }
 </style>

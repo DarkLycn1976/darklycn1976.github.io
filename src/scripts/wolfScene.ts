@@ -23,6 +23,8 @@ uniform vec4 eyes;
 uniform vec3 wave;
 uniform vec3 ink;
 const vec3 GLOW = vec3(0.918, 0.937, 0.722);
+// The nearest depth in the picture
+const float TOP = 0.99;
 uniform vec2 pointer, look;
 uniform float time, opening, lid, gone, day;
 
@@ -58,10 +60,21 @@ void main() {
   float push = exp(-ring * ring / 0.003) * max(0.0, 1.0 - wave.z);
   vec2 p = at - normalize(out_ + 0.0001) * push * 0.02;
 
-  // Near parts move with the pointer, far ones against it
-  vec2 q = p;
-  for (int i = 0; i < 5; i++) q = p - look * (near(q) - 0.34);
-  p = q;
+  // Near parts move with the pointer, far ones against it. Going from the
+  // nearest layer to the farthest, the first that is really there hides what
+  // is behind it, so no edge can show twice
+  float level = TOP, before = near(p - look * (TOP - 0.34)) - TOP;
+  for (int i = 1; i <= 7; i++) {
+    float next = TOP * (1.0 - float(i) / 7.0);
+    float now = near(p - look * (next - 0.34)) - next;
+    if (now >= 0.0) {
+      level = mix(next, level, now / max(0.0001, now - before));
+      break;
+    }
+    level = next;
+    before = now;
+  }
+  p -= look * (level - 0.34);
 
   float wolf = smoothstep(0.3, 0.75, half_(p, 0.5));
   float tone = texture2D(picture, p).r;
@@ -280,9 +293,10 @@ export async function startWolfScene(
   }
 
   function fit() {
-    const scale = Math.min(2, devicePixelRatio || 1) * detail;
-    const size = Math.min(1400, Math.round(canvas.clientWidth * scale));
-    if (!size || size === canvas.width) return;
+    // The pixels it covers on the screen, but never so few that edges turn jagged
+    const shown = canvas.clientWidth * Math.min(2, devicePixelRatio || 1);
+    const size = Math.round(Math.min(1400, Math.max(600, shown)) * detail);
+    if (!shown || size === canvas.width) return;
     canvas.width = canvas.height = size;
     gl!.viewport(0, 0, size, size);
     draw();

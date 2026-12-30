@@ -95,8 +95,8 @@ export const contacts = [
   },
   {
     name: "LinkedIn",
-    handle: "krithik-babu-p",
-    url: "https://www.linkedin.com/in/krithik-babu-p",
+    handle: "Krithik Babu P",
+    url: "https://www.linkedin.com/in/krithik-babu-p-bb97431a9/",
   },
   {
     name: "GitHub",

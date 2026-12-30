@@ -15,7 +15,7 @@ const note =
 {
   scene && (
     <figure
-      class:list={["scene", className]}
+      class:list={["scene sev-critical", className]}
       aria-label="Attack scenario"
       data-pagefind-ignore
     >
@@ -36,6 +36,7 @@ const note =
           {scene.places.map(({ art, name }) => (
             <div class="place">
               <div class="art">
+                <span class="burst" />
                 <SceneArt art={art} />
                 {art === "app" && (
                   <Logo project={scene.project} class="on-screen" />
@@ -70,7 +71,7 @@ const note =
 
 <style>
   .scene {
-    --hit: light-dark(#b3202c, #ff6a62);
+    --run: paused;
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 1rem;
@@ -135,7 +136,13 @@ const note =
   }
   .rail {
     inset-inline: 16.67%;
-    border-top: 2px dashed var(--border);
+    height: 2px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--muted-foreground) 0 6px,
+      transparent 6px 12px
+    );
+    opacity: 0.4;
   }
   .packet {
     left: calc((var(--at, 1) + 0.5) * 33.333%);
@@ -147,6 +154,21 @@ const note =
     box-shadow: 0 0 1.25rem 0.25rem
       color-mix(in srgb, var(--accent) 60%, transparent);
     opacity: 0;
+  }
+  /* The tail it leaves behind */
+  .packet::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 50%;
+    width: 4.5rem;
+    height: 0.5rem;
+    translate: 0 -50%;
+    scale: var(--way, 1) 1;
+    transform-origin: right;
+    border-radius: 99px;
+    background: linear-gradient(90deg, transparent, var(--accent));
+    opacity: 0.55;
   }
   .packet[data-moving] {
     opacity: 1;
@@ -184,15 +206,12 @@ const note =
     font-weight: 600;
   }
   .place[data-mark="bad"] {
-    --led: var(--hit);
+    --led: var(--sev);
     .art {
-      color: var(--hit);
-      filter: drop-shadow(
-        0 0 1rem color-mix(in srgb, var(--hit) 45%, transparent)
-      );
+      color: var(--sev);
     }
     .mark {
-      color: var(--hit);
+      color: var(--sev-text);
     }
     :global(.beat) {
       opacity: 0;
@@ -200,6 +219,45 @@ const note =
     :global(.flat) {
       opacity: 1;
     }
+  }
+  .burst {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+  /* The glow: painted once, unlike a blur around drawings that move */
+  .place[data-mark="bad"] .burst {
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--sev) 42%, transparent),
+      transparent
+    );
+    scale: 1.45;
+  }
+  .burst::before,
+  .burst::after {
+    content: "";
+    grid-area: 1 / 1;
+    border-radius: 50%;
+    opacity: 0;
+  }
+  /* A ring of light, and pieces that fly off */
+  .burst::before {
+    width: 90%;
+    aspect-ratio: 1;
+    border: 2px solid var(--ring, var(--sev));
+  }
+  .burst::after {
+    width: 5px;
+    height: 5px;
+    background: var(--ring, var(--sev));
+  }
+  .place[data-mark="stop"] {
+    --ring: light-dark(#735c0f, #e3c04b);
+  }
+  .place[data-mark="ok"] {
+    --ring: var(--accent);
   }
   .place[data-mark="stop"] .mark {
     color: light-dark(#735c0f, #e3c04b);
@@ -297,54 +355,130 @@ const note =
     font-size: 0.8125rem;
   }
 
+  .scene[data-playing] {
+    --run: running;
+  }
+  /* A layer of its own, or everything behind it is painted again each frame */
+  .scene[data-playing] .art :global(svg) {
+    will-change: transform;
+  }
   @media (prefers-reduced-motion: no-preference) {
     .place[data-busy] .art {
       animation: think 0.95s ease-in-out;
     }
     .place[data-mark="bad"] .art {
-      animation: jolt 0.4s;
+      animation: jolt 0.55s;
     }
-    .scene[data-playing] :global(.beat) {
-      stroke-dasharray: 60 40;
-      animation: beat 1.6s linear infinite;
+    .place[data-mark="stop"] .art {
+      animation: jolt 0.3s;
     }
-    .scene[data-playing] :global(.led) {
-      animation: led 1.3s steps(2, jump-none) infinite;
-      animation-delay: calc(var(--i, 0) * -0.45s);
+    .place[data-mark] .burst::before {
+      animation: ring 0.9s ease-out;
+    }
+    .place[data-mark="bad"] .burst::before {
+      animation:
+        ring 0.9s ease-out,
+        ring 2.4s ease-out 1.2s infinite var(--run);
+    }
+    .place[data-mark="bad"] .burst::after {
+      animation: pieces 1s cubic-bezier(0.1, 0.7, 0.3, 1);
+    }
+    .place[data-mark] .mark {
+      animation: stamp 0.4s;
     }
     .wire :global(span) {
-      animation: wire 0.35s;
+      animation: wire 0.7s steps(22);
+    }
+    .rail[data-way] {
+      animation: rail 0.5s linear infinite;
+    }
+    .rail[data-way="-1"] {
+      animation-direction: reverse;
     }
   }
   @keyframes think {
+    25%,
+    75% {
+      scale: 1.08;
+    }
     50% {
-      scale: 1.07;
+      scale: 0.97;
     }
   }
   @keyframes jolt {
-    20%,
-    60% {
+    15% {
+      translate: -6px 2px;
+      rotate: -3deg;
+    }
+    35% {
+      translate: 6px -2px;
+      rotate: 2.5deg;
+      scale: 1.06;
+    }
+    55% {
       translate: -4px;
+      rotate: -1.5deg;
     }
-    40%,
-    80% {
-      translate: 4px;
+    75% {
+      translate: 3px;
     }
   }
-  @keyframes beat {
+  @keyframes ring {
     from {
-      stroke-dashoffset: 100;
+      scale: 0.5;
+      opacity: 0.9;
+    }
+    to {
+      scale: 1.25;
+      opacity: 0;
     }
   }
-  @keyframes led {
+  @keyframes pieces {
+    from {
+      opacity: 1;
+      box-shadow:
+        0 0,
+        0 0,
+        0 0,
+        0 0,
+        0 0,
+        0 0,
+        0 0,
+        0 0;
+    }
+    60% {
+      opacity: 1;
+    }
     to {
-      opacity: 0.3;
+      opacity: 0;
+      box-shadow:
+        -4.6rem -2.6rem,
+        -2.2rem -4.4rem,
+        2rem -4.6rem,
+        4.7rem -2.3rem,
+        4.9rem 1.7rem,
+        2.4rem 3.7rem,
+        -2.7rem 3.6rem,
+        -5rem 1.2rem;
+    }
+  }
+  @keyframes stamp {
+    from {
+      scale: 1.7;
+      opacity: 0;
     }
   }
   @keyframes wire {
     from {
-      opacity: 0;
-      translate: 0 0.4rem;
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes rail {
+    to {
+      background-position-x: 12px;
     }
   }
 </style>
