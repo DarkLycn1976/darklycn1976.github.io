@@ -8,12 +8,12 @@ tags:
   - python
 ---
 
-| CVE          | Requested from VulnCheck, not assigned yet                                         |
-| ------------ | ---------------------------------------------------------------------------------- |
-| **Product**  | [Docutils](https://docutils.sourceforge.io/), LaTeX and XeTeX writers               |
-| **Weakness** | [CWE-94](https://cwe.mitre.org/data/definitions/94.html), code injection            |
-| **Affected** | Through 0.23.2, and the development code at `2cfdc3fa4`                             |
-| **Fixed in** | No fixed release when this was written                                             |
+| CVE          | Requested from VulnCheck, not assigned yet                               |
+| ------------ | ------------------------------------------------------------------------ |
+| **Product**  | [Docutils](https://docutils.sourceforge.io/), LaTeX and XeTeX writers    |
+| **Weakness** | [CWE-94](https://cwe.mitre.org/data/definitions/94.html), code injection |
+| **Affected** | Through 0.23.2, and the development code at `2cfdc3fa4`                  |
+| **Fixed in** | No fixed release when this was written                                   |
 
 ## TL;DR
 
@@ -64,12 +64,12 @@ On 0.23.2 the output contains a complete `\typeout` command, outside the bookmar
 
 I tested with Docutils 0.23.2 and pdfTeX from TeX Live 2026, on my own machine.
 
-| Build                                   | Result                                                  |
-| --------------------------------------- | ------------------------------------------------------- |
-| Default `pdflatex`                      | A local file's text appeared in the PDF                 |
-| Default `pdflatex`                      | A new file was written in the build folder              |
-| Default `pdflatex`                      | A system command did **not** run                        |
-| `pdflatex -shell-escape`                | A system command ran                                    |
+| Build                    | Result                                     |
+| ------------------------ | ------------------------------------------ |
+| Default `pdflatex`       | A local file's text appeared in the PDF    |
+| Default `pdflatex`       | A new file was written in the build folder |
+| Default `pdflatex`       | A system command did **not** run           |
+| `pdflatex -shell-escape` | A system command ran                       |
 
 `-shell-escape` is off by default. Some builds turn it on for packages that call other programs.
 

@@ -1,26 +1,6 @@
 [
   {
-    "id": "GHSA-m58p-h32q-vphv",
-    "title": "Same-host and same-protocol redirect limits can be bypassed",
-    "affected": "needle 3.5.1 to 3.5.2, 4.0.0",
-    "score": 8.6,
-    "cwe": "CWE-918",
-    "date": "2026-12-28",
-    "joint": true,
-    "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-m58p-h32q-vphv"
-  },
-  {
-    "id": "GHSA-9fjh-4w4v-mcv2",
-    "title": "Multipart field injection through non-Latin-1 field names",
-    "affected": "needle < 2.9.2, < 3.5.3, < 4.0.1",
-    "score": 7.5,
-    "cwe": "CWE-93",
-    "date": "2026-12-28",
-    "joint": true,
-    "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-9fjh-4w4v-mcv2"
-  },
-  {
-    "id": "GHSA-44cv-3grx-wh7f",
+    "id": "CVE-2026-162147",
     "title": "A redirect or digest request can crash the process",
     "affected": "needle < 2.9.2, < 3.5.3, < 4.0.1",
     "score": 7.5,
@@ -30,17 +10,17 @@
     "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-44cv-3grx-wh7f"
   },
   {
-    "id": "GHSA-4vwm-7h25-c43r",
+    "id": "CVE-2026-162146",
     "title": "A small compressed response can crash the process",
     "affected": "needle < 2.9.2, < 3.5.3, < 4.0.1",
     "score": 7.5,
-    "cwe": "CWE-409",
+    "cwe": "CWE-248",
     "date": "2026-12-28",
     "joint": true,
     "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-4vwm-7h25-c43r"
   },
   {
-    "id": "GHSA-v84f-5gh4-4x6q",
+    "id": "CVE-2026-162148",
     "title": "TLS options of one request persist on a shared agent",
     "affected": "needle 3.1.0 to 3.5.2, 4.0.0",
     "score": 7.4,
@@ -48,6 +28,26 @@
     "date": "2026-12-28",
     "joint": true,
     "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-v84f-5gh4-4x6q"
+  },
+  {
+    "id": "CVE-2026-162145",
+    "title": "Same-host and same-protocol redirect limits can be bypassed",
+    "affected": "needle 3.5.1 to 3.5.2, 4.0.0",
+    "score": 6.5,
+    "cwe": "CWE-436",
+    "date": "2026-12-28",
+    "joint": true,
+    "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-m58p-h32q-vphv"
+  },
+  {
+    "id": "CVE-2026-162144",
+    "title": "Multipart field injection through non-Latin-1 field names",
+    "affected": "needle 3.5.2, 4.0.0",
+    "score": 5.3,
+    "cwe": "CWE-93",
+    "date": "2026-12-28",
+    "joint": true,
+    "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-9fjh-4w4v-mcv2"
   },
   {
     "id": "CVE-2026-161566",

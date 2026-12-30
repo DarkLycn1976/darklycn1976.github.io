@@ -5,7 +5,7 @@ description: "Krithik Babu P: product security engineer, security researcher, th
 
 I'm Krithik Babu P, a product security engineer, security researcher, threat hunter and bug bounty hunter. Online I go by DarkLycn1976.
 
-I find vulnerabilities by reading source code. Every report I send carries a minimised proof, a control case and the root cause, and I publish nothing before a fix ships. The results are in the [CVE ledger](/cves/).
+I find vulnerabilities by reading source code. Every report I send carries a minimised proof, a control case and the root cause, and goes to the maintainers in private first. If a write-up comes out before a fix does, it says so. The results are in the [CVE ledger](/cves/).
 
 ## What I look at
 

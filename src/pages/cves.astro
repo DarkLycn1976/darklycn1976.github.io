@@ -55,7 +55,9 @@ const description =
           }
         </ul>
         <p>
-          {findings.length} published, {findings.filter(hasCve).length} with a CVE
+          {findings.length} published, {
+            findings.every(hasCve) ? "all" : findings.filter(hasCve).length
+          } with a CVE
         </p>
       </div>
     </div>

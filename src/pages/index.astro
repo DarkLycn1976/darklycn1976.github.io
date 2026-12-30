@@ -53,11 +53,12 @@ const homePath = getRelativeLocaleUrl(locale, "");
       <p>
         I'm {config.site.author}, a product security engineer and bug bounty
         hunter. I look for vulnerabilities in code I can read, and write up the
-        ones that get fixed: the root cause, the proof and the patch.
+        ones that go public: the root cause, the proof and the fix.
       </p>
       <p class="mt-2">
-        {findings.length} published findings, {cves.length} of them with a CVE, are
-        in the{" "}
+        {findings.length} published findings, {
+          cves.length === findings.length ? "all" : `${cves.length} of them`
+        } with a CVE, are in the{" "}
         <LinkButton
           class="hover:text-accent underline decoration-dashed underline-offset-4"
           href={getRelativeLocaleUrl(locale, "cves")}
