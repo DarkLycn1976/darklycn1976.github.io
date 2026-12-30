@@ -7,7 +7,8 @@
     "cwe": "CWE-248",
     "date": "2026-12-28",
     "joint": true,
-    "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-44cv-3grx-wh7f"
+    "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-44cv-3grx-wh7f",
+    "post": "cve-2026-162147-needle-redirect-crash"
   },
   {
     "id": "CVE-2026-162146",
@@ -17,7 +18,8 @@
     "cwe": "CWE-248",
     "date": "2026-12-28",
     "joint": true,
-    "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-4vwm-7h25-c43r"
+    "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-4vwm-7h25-c43r",
+    "post": "cve-2026-162146-needle-compressed-response-crash"
   },
   {
     "id": "CVE-2026-162148",
@@ -27,7 +29,8 @@
     "cwe": "CWE-295",
     "date": "2026-12-28",
     "joint": true,
-    "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-v84f-5gh4-4x6q"
+    "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-v84f-5gh4-4x6q",
+    "post": "cve-2026-162148-needle-shared-agent-tls"
   },
   {
     "id": "CVE-2026-162145",
@@ -37,7 +40,8 @@
     "cwe": "CWE-436",
     "date": "2026-12-28",
     "joint": true,
-    "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-m58p-h32q-vphv"
+    "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-m58p-h32q-vphv",
+    "post": "cve-2026-162145-needle-redirect-tab-bypass"
   },
   {
     "id": "CVE-2026-162144",
@@ -47,7 +51,8 @@
     "cwe": "CWE-93",
     "date": "2026-12-28",
     "joint": true,
-    "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-9fjh-4w4v-mcv2"
+    "advisory": "https://github.com/tomas/needle/security/advisories/GHSA-9fjh-4w4v-mcv2",
+    "post": "cve-2026-162144-needle-multipart-injection"
   },
   {
     "id": "CVE-2026-161566",
