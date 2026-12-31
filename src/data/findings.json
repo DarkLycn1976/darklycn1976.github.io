@@ -1,5 +1,27 @@
 [
   {
+    "id": "CVE-2026-163630",
+    "title": "Published JWT secret allows login as any user",
+    "affected": "imagemagick-webui < 1.1.10",
+    "score": 9.8,
+    "cwe": "CWE-1392",
+    "date": "2026-12-31",
+    "joint": true,
+    "advisory": "https://github.com/PrzemekSkw/imagemagick-webui/security/advisories/GHSA-jxq5-gjj5-mrrg",
+    "post": "cve-2026-163630-imagemagick-webui-published-jwt-secret"
+  },
+  {
+    "id": "CVE-2026-163631",
+    "title": "Terminal mode file write, to code execution",
+    "affected": "imagemagick-webui < 1.1.10",
+    "score": 8.8,
+    "cwe": "CWE-184",
+    "date": "2026-12-31",
+    "joint": true,
+    "advisory": "https://github.com/PrzemekSkw/imagemagick-webui/security/advisories/GHSA-jxq5-gjj5-mrrg",
+    "post": "cve-2026-163631-imagemagick-webui-terminal-mode-file-write"
+  },
+  {
     "id": "CVE-2026-162147",
     "title": "A redirect or digest request can crash the process",
     "affected": "needle < 2.9.2, < 3.5.3, < 4.0.1",

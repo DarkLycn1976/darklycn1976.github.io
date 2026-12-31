@@ -81,8 +81,8 @@ const {
 
 const { key, project } = subjectOf(post.id);
 
-// Keeps a CVE ID in the heading on one line
-const titleParts = title.split(/(CVE-\d{4}-\d+)/);
+// Keeps a CVE ID on one line, and where there is room also a hyphenated name
+const titleParts = title.split(/(CVE-\d{4}-\d+|[a-z]+-[a-z]+)/);
 
 const { Content, headings } = await render(post);
 const tocHeadings = config.features.toc && !hideToc ? headings : [];
@@ -136,7 +136,19 @@ const ogImage = ogImageUrl
     >
       {
         titleParts.map((part, i) =>
-          i % 2 ? <span class="whitespace-nowrap">{part}</span> : part
+          i % 2 ? (
+            <span
+              class={
+                part.startsWith("CVE-")
+                  ? "whitespace-nowrap"
+                  : "sm:whitespace-nowrap"
+              }
+            >
+              {part}
+            </span>
+          ) : (
+            part
+          )
         )
       }
     </h1>

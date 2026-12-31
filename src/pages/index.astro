@@ -184,19 +184,22 @@ const nameLines = [firstName, `${otherNames.join(" ")}.`];
                 data-enter
               >
                 <details class="project" name="project">
-                  <summary class="row grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 py-5 sm:grid-cols-[3rem_minmax(0,1fr)_8rem_9rem_auto] sm:py-6">
-                    <span class="caption text-muted-foreground max-sm:hidden">
+                  <summary class="row grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 py-5 sm:py-6 lg:grid-cols-[3rem_minmax(0,1fr)_8rem_9rem_auto]">
+                    <span class="caption text-muted-foreground max-lg:hidden">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h3 class="display shift flex items-center gap-4 text-5xl normal-case sm:gap-6 sm:text-7xl">
+                    <h3
+                      class="name display shift flex items-center gap-4 normal-case sm:gap-6"
+                      style={`--letters: ${project.name.length}`}
+                    >
                       <Logo project={project.name} class="size-10 sm:size-14" />
                       {project.name}
                     </h3>
-                    <span class="caption text-muted-foreground normal-case max-sm:row-start-2 max-sm:mt-2">
+                    <span class="caption text-muted-foreground normal-case max-lg:col-start-1 max-lg:row-start-2 max-lg:mt-2">
                       {total === 1 ? "1 CVE" : `${total} CVEs`}
                     </span>
                     <span
-                      class={`caption sev-${severity.toLowerCase()} flex items-center gap-2 max-sm:row-start-2 max-sm:mt-2`}
+                      class={`caption sev-${severity.toLowerCase()} flex items-center gap-2 max-lg:col-span-2 max-lg:col-start-1 max-lg:row-start-2 max-lg:mt-2 max-lg:justify-self-end`}
                     >
                       <span class="sev-dot" aria-hidden="true" />
                       <span class="sev-text">{severity}</span>
@@ -204,9 +207,9 @@ const nameLines = [firstName, `${otherNames.join(" ")}.`];
                         {project.findings[0].score.toFixed(1)}
                       </span>
                     </span>
-                    <Arrow class="text-accent size-7 justify-self-end max-sm:col-start-2 max-sm:row-start-1" />
+                    <Arrow class="text-accent size-7 justify-self-end max-lg:col-start-2 max-lg:row-start-1" />
                   </summary>
-                  <ul class="divide-border border-border divide-y border-t pb-4 sm:ms-[4.5rem]">
+                  <ul class="divide-border border-border divide-y border-t pb-4 lg:ms-[4.5rem]">
                     {project.findings.map(finding => (
                       <FindingRow finding={finding} />
                     ))}
@@ -377,6 +380,29 @@ const nameLines = [firstName, `${otherNames.join(" ")}.`];
     display: none;
   }
 
+  .project {
+    container-type: inline-size;
+  }
+  /* As large as fits on one line next to the logo, the columns and the arrow */
+  .name {
+    --size: 3rem;
+    --taken: 6.75rem;
+    font-size: min(
+      var(--size),
+      (100cqi - var(--taken)) / (var(--letters) * 0.44)
+    );
+  }
+  @media (width >= 40rem) {
+    .name {
+      --size: 4.5rem;
+      --taken: 8.25rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .name {
+      --taken: 32.75rem;
+    }
+  }
   .project summary {
     list-style: none;
   }
