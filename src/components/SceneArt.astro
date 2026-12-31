@@ -1,48 +1,72 @@
 ---
-import type { Art } from "@/data/scenarios";
+import { getImage } from "astro:assets";
+import wolf from "@/assets/images/wolf-attacker.webp";
+import { attackers, type Art } from "@/data/scenarios";
 
 type Props = { art: Art };
 const { art } = Astro.props;
-const rack = [20, 48, 76];
+const rack = art === "hostile" ? [66, 90] : [20, 48, 76];
+const tall = art === "hostile" ? 20 : 24;
+
+// DarkLycn in front of the moon. The picture has no eyes: they are drawn here
+const lycn = attackers.includes(art)
+  ? await getImage({ src: wolf, width: 384, quality: 85 })
+  : undefined;
+const eyes = [
+  { x: 32.8, y: 57.2, turn: 12 },
+  { x: 51.2, y: 55.4, turn: -12 },
+];
 ---
 
 <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2">
   {
-    art === "attacker" && (
-      <g class="breathe">
-        <path
-          class="solid"
-          d="M60 12C37 12 27 34 25 60 23 78 15 92 11 108H109C105 92 97 78 95 60 93 34 83 12 60 12Z"
-        />
-        <path
-          class="void"
-          d="M60 28C45 28 38 42 38 58S48 88 60 88 82 74 82 58 75 28 60 28Z"
-        />
-        <g class="glance">
-          <path class="eye" d="M43 53 57 60C55 65 45 65 43 53Z" />
-          <path class="eye" d="M77 53 63 60C65 65 75 65 77 53Z" />
+    lycn && (
+      <g
+        transform={
+          art === "attacker" ? undefined : "translate(4.2 -9) scale(.93)"
+        }
+      >
+        <g class="breathe">
+          <circle class="moon" cx="60" cy="54" r="46" />
+          <image href={lycn.src} x="10.1" y="5.1" width="104" height="104" />
+          <g class="glance">
+            {eyes.map(({ x, y, turn }) => (
+              <g class="eye">
+                <circle cx={x} cy={y} r="6.5" opacity=".16" />
+                <circle cx={x} cy={y} r="4" opacity=".3" />
+                <ellipse
+                  cx={x}
+                  cy={y}
+                  rx="2.7"
+                  ry="1.6"
+                  transform={`rotate(${turn} ${x} ${y})`}
+                />
+              </g>
+            ))}
+          </g>
         </g>
-        <path class="solid" d="M35 82H85L91 108H29Z" />
-        <path class="typed" pathLength="100" d="M46 95H74" />
       </g>
+    )
+  }
+  {
+    art === "attacker" && (
+      <>
+        <rect class="solid" x="31" y="79" width="58" height="32" rx="4" />
+        <path d="M23 112H97" />
+        <g class="lid" transform="translate(48 90) scale(.6)">
+          <path d="M1 1L17 9.5C14.5 14 3 14.5 1 1Z" />
+          <path d="M39 1L23 9.5C25.5 14 37 14.5 39 1Z" />
+        </g>
+      </>
     )
   }
   {
     ["hostile", "server"].includes(art) &&
       rack.map((y, i) => (
         <g class="unit" style={`--i: ${i}`}>
-          <rect class="solid" x="20" y={y} width="80" height="24" rx="5" />
-          <circle class="led" cx="33" cy={y + 12} r="3" />
-          {art === "hostile" && i === 0 ? (
-            <>
-              <g class="glance">
-                <path class="eye" d="M52 27 65 33C63 38 54 38 52 27Z" />
-                <path class="eye" d="M88 27 75 33C77 38 86 38 88 27Z" />
-              </g>
-            </>
-          ) : (
-            <path class="traffic" d={`M52 ${y + 12}H88`} opacity=".5" />
-          )}
+          <rect class="solid" x="20" y={y} width="80" height={tall} rx="5" />
+          <circle class="led" cx="33" cy={y + tall / 2} r="3" />
+          <path class="traffic" d={`M52 ${y + tall / 2}H88`} opacity=".5" />
         </g>
       ))
   }
@@ -143,15 +167,14 @@ const rack = [20, 48, 76];
   {
     art === "page" && (
       <>
-        <rect class="solid" x="24" y="10" width="76" height="98" rx="7" />
-        <path d="M38 10V108" opacity=".5" />
-        {[28, 45, 62, 79].map(y => (
-          <path d={`M17 ${y}H31`} />
+        <rect class="solid" x="34" y="66" width="60" height="46" rx="5" />
+        <path d="M44 66V112" opacity=".5" />
+        {[76, 89, 102].map(y => (
+          <path d={`M29 ${y}H39`} />
         ))}
-        <path class="typed" pathLength="100" d="M50 74H86" opacity=".6" />
-        <path class="typed late" pathLength="100" d="M50 86H74" opacity=".6" />
+        <path class="typed" pathLength="100" d="M54 100H84" opacity=".6" />
         <g class="glint quote">
-          <path d="M58 36C54 40 54 46 58 48M58 48H52V42M76 36C72 40 72 46 76 48M76 48H70V42" />
+          <path d="M60 75C56 79 56 84 60 86M60 86H54V81M76 75C72 79 72 84 76 86M76 86H70V81" />
         </g>
       </>
     )
@@ -172,11 +195,16 @@ const rack = [20, 48, 76];
   .void {
     fill: light-dark(#dcdddc, #050505);
   }
+  .moon {
+    fill: light-dark(#d4d5d3, #7d7e7b);
+  }
   .eye {
-    fill: var(--sev);
-    stroke: color-mix(in srgb, var(--sev) 32%, transparent);
-    stroke-width: 5;
-    paint-order: stroke;
+    fill: #f2f6c8;
+    stroke: none;
+  }
+  .lid {
+    fill: light-dark(#51571a, #eaefb8);
+    stroke: none;
   }
   .led,
   .dots circle {
@@ -281,11 +309,11 @@ const rack = [20, 48, 76];
     }
     38%,
     55% {
-      translate: -3px 0;
+      translate: -0.8px 0;
     }
     63%,
     82% {
-      translate: 3px 0;
+      translate: 0.8px 0;
     }
   }
   @keyframes blink {

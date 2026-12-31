@@ -14,6 +14,9 @@ export type Art =
   | "data"
   | "page";
 
+/** The places DarkLycn attacks from: with a laptop, a server or a notebook */
+export const attackers: Art[] = ["attacker", "hostile", "page"];
+
 /** bad: harmed; stop: refused; ok: got through */
 export type Mark = "bad" | "stop" | "ok";
 
@@ -204,7 +207,7 @@ export const scenarios: Record<string, Scenario> = {
     places: [
       { art: "internal", name: "Old internal server" },
       { art: "app", name: "App with needle" },
-      { art: "attacker", name: "Someone in between" },
+      { art: "attacker", name: "In the middle" },
     ],
     steps: [
       {
