@@ -189,7 +189,7 @@ const nameLines = [firstName, `${otherNames.join(" ")}.`];
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <h3
-                      class="name display shift flex items-center gap-4 normal-case sm:gap-6"
+                      class="project-name display shift flex items-center gap-4 normal-case sm:gap-6"
                       style={`--letters: ${project.name.length}`}
                     >
                       <Logo project={project.name} class="size-10 sm:size-14" />
@@ -384,22 +384,23 @@ const nameLines = [firstName, `${otherNames.join(" ")}.`];
     container-type: inline-size;
   }
   /* As large as fits on one line next to the logo, the columns and the arrow */
-  .name {
+  .project-name {
     --size: 3rem;
     --taken: 6.75rem;
     font-size: min(
       var(--size),
       (100cqi - var(--taken)) / (var(--letters) * 0.44)
     );
+    line-height: 1;
   }
   @media (width >= 40rem) {
-    .name {
+    .project-name {
       --size: 4.5rem;
       --taken: 8.25rem;
     }
   }
   @media (width >= 64rem) {
-    .name {
+    .project-name {
       --taken: 32.75rem;
     }
   }
