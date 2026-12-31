@@ -14,11 +14,24 @@ const locale = Astro.currentLocale ?? config.site.lang;
 const backUrl = config.features.showBackButton
   ? Astro.url.pathname
   : getRelativeLocaleUrl(locale, "");
+
+// Letters of the longest part that can't be split, with the full stop
+const longest = Math.max(
+  ...[pageTitle]
+    .flat()
+    .join(" ")
+    .split(/(?<=-)|\s/)
+    .map(part => part.length + 1)
+);
 ---
 
 <main data-backUrl={backUrl} id="main-content" class="wide-layout">
   <div class="mt-5 mb-10 sm:mb-14">
-    <h1 class="display text-7xl sm:text-9xl" data-enter="rise">
+    <h1
+      class="page-title display text-7xl sm:text-9xl"
+      style={`--longest: ${longest}`}
+      data-enter="rise"
+    >
       {pageTitle}<span class="text-accent" aria-hidden="true">.</span>
     </h1>
     {
@@ -42,3 +55,19 @@ const backUrl = config.features.showBackButton
     }
   });
 </script>
+
+<style>
+  /* A long word gets smaller instead of leaving the page */
+  .page-title {
+    --size: 4.5rem;
+    font-size: min(
+      var(--size),
+      min(100vw - 2.5rem, 90vw) / (var(--longest) * 0.43)
+    );
+  }
+  @media (width >= 40rem) {
+    .page-title {
+      --size: 8rem;
+    }
+  }
+</style>
